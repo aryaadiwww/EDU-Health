@@ -1,0 +1,1759 @@
+/* CSS Variables for Theme Colors */
+:root {
+    --pink: #EA78B0;
+    --pink2: #df5598;
+    --light-blue: #B5E3E7;
+    --purple: #9376a3;
+    --light-green: #B7CB95;
+    --green: #9cb07a;
+    --white: #FFFFFF;
+    --shadow: rgba(0, 0, 0, 0.1);
+    --border-radius: 15px;
+    --transition: all 0.3s ease;
+
+    /* Quartet accents */
+    --quartet-border: 3px;
+    --quartet-radius: 18px;
+    --quartet-bg: #FFFDF8;
+    --quartet-header-h: 44px;
+}
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: auto;
+}
+body {
+    font-family: 'Nunito', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding-top: 76px; /* spacing for fixed app bar */
+}
+body.index-page {
+    background-image: url('images/background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+body.index-page::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.800); /* Transparansi gelap agar gambar tidak terlalu mencolok */
+    z-index: -1;
+}
+
+.quiz-page {
+    background: linear-gradient(135deg, #0ea5e9 0%, #a78bfa 50%, #f472b6 100%);
+    background-size: 200% 200%;
+    animation: gradientShift 12s ease infinite;
+}
+
+.fixed-back {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+    background: linear-gradient(135deg, #9376a3 0%, #EA78B0 100%);
+    color: #fff;
+    border-radius: 50px;
+    padding: 10px 18px;
+    font-size: 1rem;
+    font-family: 'Fredoka One', cursive;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.fixed-back:hover {
+    transform: translateY(-2px);
+}
+
+.quiz-flex {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 28px;
+    align-items: start;
+    width: 100%;
+    max-width: 1100px;
+    padding: 34px 18px;
+}
+
+.quiz-img-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.quiz-img-besar {
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    border-radius: 18px;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+}
+
+.quiz-main .header h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.8rem;
+    color: #fff;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.35);
+    margin-bottom: 10px;
+}
+
+.content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+.quartet-card {
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.quartet-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(0,0,0,0.18);
+}
+
+.quartet-card-body label {
+    display: block;
+    font-weight: 800;
+    font-family: 'Nunito', sans-serif;
+    color: #2b2b2b;
+    margin-bottom: 8px;
+}
+
+.input-text,
+.quartet-card-body input[type="text"],
+.quartet-card-body textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 2px solid rgba(0,0,0,0.08);
+    background: #fff;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.06) inset;
+    font-size: 0.98rem;
+    outline: none;
+    transition: border .18s ease, box-shadow .18s ease;
+}
+
+.quartet-card-body textarea {
+    min-height: 96px;
+    resize: vertical;
+}
+
+.quartet-card-body input[type="text"]:focus,
+.quartet-card-body textarea:focus {
+    border-color: #7b61ff;
+    box-shadow: 0 0 0 4px rgba(123,97,255,0.18);
+}
+
+.kirim-wrap {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 6px;
+}
+
+.btn-primary {
+    background-color: #10b981;
+    box-shadow: 0 8px 18px rgba(16, 185, 129, 0.35);
+}
+
+.btn-primary:hover {
+    filter: brightness(1.05);
+}
+
+@media (max-width: 960px) {
+    .quiz-flex { grid-template-columns: 1fr; }
+    .quiz-img-wrap { order: -1; }
+    .quiz-img-besar { max-width: 220px; }
+}
+
+@media (max-width: 520px) {
+    .fixed-back { top: 14px; left: 14px; padding: 8px 14px; font-size: .95rem; }
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Button Styles */
+.btn {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1rem;
+    padding: 15px 30px;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    box-shadow: 0 4px 8px var(--shadow);
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--white);
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px var(--shadow);
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+/* App Bar */
+.app-bar {
+    position: fixed;
+    top: 24px;
+    left: 1px;
+    right: 0;
+    height: 64px;
+}
+.app-bar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6px;
+}
+.app-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.4rem;
+    color: var(--white);
+    text-shadow: 1px 1px 2px var(--shadow);
+}
+.app-logo {
+    height: 90px;
+    display: block;
+    object-fit: contain;
+}
+.app-actions { display: flex; align-items: center; gap: 10px; }
+/* Top Buttons (legacy, kept if used elsewhere) */
+.top-buttons {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.settings-btn {
+    background-color: var(--purple);
+    border-radius: 30px;
+    /* Perbesar teks untuk Settings */
+    font-size: 1.15rem;
+    padding: 12px 22px;
+    font-weight: 700;
+    color: var(--white);
+}
+
+/* Settings Container & Dropdown */
+.settings-container {
+    position: relative;
+}
+
+.settings-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: var(--white);
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    min-width: 200px;
+    margin-top: 8px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    z-index: 1000;
+    overflow: hidden;
+}
+
+.settings-dropdown.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 16px;
+    border: none;
+    background: transparent;
+    color: var(--purple);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+    font-family: 'Nunito', sans-serif;
+}
+
+.dropdown-item:hover {
+    background-color: rgba(147, 118, 163, 0.1);
+    transform: translateX(4px);
+}
+
+.dropdown-item i {
+    font-size: 1.1rem;
+    color: var(--purple);
+}
+
+/* Floating Music Controls */
+.music-controls {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    display: flex;
+    gap: 10px;
+    z-index: 500;
+}
+
+.music-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--purple) 0%, #9b7dff 100%);
+    border: none;
+    color: var(--white);
+    font-size: 1.3rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(147, 118, 163, 0.4);
+    transition: all 0.3s ease;
+}
+
+.music-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(147, 118, 163, 0.6);
+}
+
+.music-btn:active {
+    transform: scale(0.95);
+}
+
+.panduan-btn {
+    background-color: var(--light-blue);
+}
+
+.cerita-btn {
+    background-color: var(--green);
+    border-radius: 30px;
+    /* Perbesar teks untuk Cerita Belajarku */
+    font-size: 1.25rem;
+    padding: 12px 22px;
+    font-weight: 700;
+    color: var(--white);
+}
+
+/* Center Content */
+.center-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex: 1 0 auto;
+    text-align: center;
+    padding: 20px;
+    width: 100%;
+}
+
+/* Full-screen health-icon rain overlay */
+.health-rain {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* non-interactive */
+    overflow: hidden;
+    z-index: 0; /* behind content but above background */
+}
+
+/* Ensure UI sits above the rain */
+.app-bar { z-index: 40; }
+.center-content { position: relative; z-index: 30; }
+
+.health-drop {
+    position: absolute;
+    top: -12vh; /* start above viewport */
+    will-change: transform, opacity;
+    animation-name: fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.health-drop .icon {
+    display: inline-block;
+    font-size: var(--size, 20px);
+    animation-name: float;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+    transform-origin: center;
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,0.12));
+    /* baseline icon transparency so the rain is subtle */
+    opacity: 0.8;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-120px); opacity: 0; }
+    10% { opacity: 0.85; }
+    100% { transform: translateY(calc(100vh + 140px)); opacity: 0.95; }
+}
+
+@keyframes float {
+    0% { transform: translateX(-14px) rotate(-8deg); }
+    100% { transform: translateX(14px) rotate(8deg); }
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+    .health-drop .icon { font-size: calc(var(--size, 18px) * 0.9); }
+}
+
+/* Login-card styles for form pages when using body.panduan */
+body.panduan .center-card.login-card {
+    max-width: 420px;
+    width: 100%;
+    background: #ffffff;
+    color: #222222;
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 14px 40px rgba(15,23,42,0.12);
+    border: 1px solid rgba(0,0,0,0.06);
+    margin: 20px auto;
+    text-align: center;
+}
+body.panduan .login-title { font-family: 'Fredoka One', cursive; font-size: 1.4rem; margin: 0 0 6px; color: #222; }
+body.panduan .login-sub { margin: 0 0 14px; color: #555; font-weight: 600; }
+body.panduan .form-row { margin-bottom: 12px; text-align: left; }
+body.panduan .form-row label { display:block; font-weight:700; margin-bottom:6px; color:#333; }
+body.panduan .form-row input[type="text"] { width:100%; padding:12px 14px; border-radius:10px; border:1px solid rgba(0,0,0,0.08); box-shadow: 0 6px 14px rgba(10,10,10,0.03) inset; font-size:1rem; }
+body.panduan .error { background: #ffe6e6; color: #8b0000; padding: 10px 12px; border-radius:8px; margin-bottom:12px; font-weight:700; }
+body.panduan .kirim-wrap { display:flex; justify-content:center; margin-top:8px; }
+
+@media (max-width: 520px) {
+    body.panduan .center-card.login-card { padding: 18px; margin: 14px; }
+}
+@media (max-width: 480px) {
+    .health-drop .icon { font-size: calc(var(--size, 16px) * 0.8); }
+}
+
+.welcome-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 5rem;
+    background: linear-gradient(45deg, var(--pink), var(--purple), var(--light-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+    text-shadow: none;
+}
+
+.tagline {
+    font-family: 'Nunito', sans-serif;
+    font-style: italic;
+    font-size: 2.2rem;
+    font-weight: 700;
+    background: linear-gradient(45deg, var(--light-green), var(--light-blue), var(--pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 30px;
+    text-shadow: none;
+}
+
+.mulai-btn {
+    background-color: var(--pink2);
+    font-size: 1.5rem;
+    padding: 15px 30px;
+    animation: pulse 2s infinite;
+    border-radius: 50px;
+    margin-bottom: 30px;
+}
+
+/* Quartet Card Theme */
+.quartet-card {
+    background: var(--quartet-bg);
+    border-radius: var(--quartet-radius);
+    border: var(--quartet-border) solid var(--pink);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+    overflow: hidden;
+    position: relative;
+}
+.quartet-card-header {
+    height: var(--quartet-header-h);
+    display:flex; align-items:center; gap:10px;
+    padding: 0 14px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.6), transparent);
+    border-bottom: 2px dashed rgba(0,0,0,0.06);
+}
+.quartet-card-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    color: #424242;
+}
+.quartet-card-badge {
+    position: absolute; top: 10px; right: 10px;
+    background: var(--pink); color: #fff;
+    border-radius: 10px; padding: 4px 8px;
+    font-weight: 800; font-size: 0.8rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+.quartet-card-body {
+    padding: 14px;
+}
+
+/* Quartet themes */
+.theme-pink { border-color: var(--pink); }
+.theme-blue { border-color: #4AA3FF; }
+.theme-green { border-color: #4CCD8C; }
+.theme-purple { border-color: #9B7DFF; }
+
+/* Gender Selection Page Styles */
+.gender-options {
+    display: flex;
+    gap: 40px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.gender-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 200px;
+    height: 200px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 8px var(--shadow);
+    transition: var(--transition);
+    cursor: pointer;
+    border: none;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.2rem;
+    color: var(--white);
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.gender-card i {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.gender-card:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 16px var(--shadow);
+}
+
+.gender-card:active {
+    transform: scale(0.95);
+}
+
+.boy-card {
+    background-color: var(--light-blue);
+}
+
+.girl-card {
+    background-color: var(--pink);
+}
+
+.back-btn {
+    background-color: var(--purple);
+    position: absolute;
+    top: 20px;
+    left: 20px;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .app-bar { height: 60px; }
+    body { padding-top: 72px; }
+    .app-bar-inner { padding: 0 12px; }
+    .app-actions { gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .top-buttons {
+        top: 10px;
+        right: 10px;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 5px;
+        align-items: center;
+    }
+
+    .btn {
+        font-size: 1rem;
+        padding: 10px 20px;
+    }
+
+    /* Sesuaikan ukuran tombol Settings dan Cerita untuk layar sedang */
+    .settings-btn,
+    .cerita-btn {
+        font-size: 1.05rem;
+        padding: 10px 18px;
+    }
+
+    .welcome-title {
+        font-size: 2rem;
+    }
+
+    .tagline {
+        font-size: 1rem;
+    }
+
+    .mulai-btn {
+        font-size: 1.2rem;
+        padding: 15px 30px;
+    }
+
+    .gender-options {
+        flex-direction: column;
+        gap: 20px;
+        align-items: center;
+    }
+
+    .gender-card {
+        width: 150px;
+        height: 150px;
+    }
+
+    .gender-card i {
+        font-size: 2.5rem;
+    }
+
+    .themes-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        padding: 0 10px;
+    }
+
+    .theme-card {
+        padding: 15px;
+        min-height: 150px;
+    }
+
+    .theme-icon {
+        font-size: 2rem;
+        margin-bottom: 10px;
+    }
+
+    .theme-card h3 {
+        font-size: 1rem;
+    }
+
+    .theme-card p {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .app-bar { height: 56px; }
+    body { padding-top: 68px; }
+    .app-bar-inner { padding: 0 10px; }
+    .app-actions { gap: 6px; flex-wrap: wrap; }
+    .top-buttons {
+        flex-direction: row;
+        flex-wrap: wrap;
+        right: 10px;
+        gap: 6px;
+        justify-content: flex-end;
+        align-items: center;
+    }
+
+    .btn {
+        font-size: 0.9rem;
+        padding: 8px 15px;
+    }
+
+    /* Sesuaikan ukuran tombol Settings dan Cerita untuk layar kecil */
+    .settings-btn,
+    .cerita-btn {
+        font-size: 0.95rem;
+        padding: 8px 14px;
+    }
+
+    .welcome-title {
+        font-size: 1.5rem;
+    }
+
+    .tagline {
+        font-size: 0.9rem;
+    }
+
+    .mulai-btn {
+        font-size: 1rem;
+        padding: 12px 25px;
+    }
+
+    .gender-options {
+        gap: 15px;
+    }
+
+    .gender-card {
+        width: 120px;
+        height: 120px;
+    }
+
+    .gender-card i {
+        font-size: 2rem;
+    }
+
+    .themes-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 0 5px;
+    }
+
+    .theme-card {
+        padding: 10px;
+        min-height: 120px;
+    }
+
+    .theme-icon {
+        font-size: 1.8rem;
+        margin-bottom: 8px;
+    }
+
+    .theme-card h3 {
+        font-size: 0.9rem;
+    }
+
+    .theme-card p {
+        font-size: 0.75rem;
+    }
+}
+
+/* Themes Page Styles */
+.themes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 20px;
+    width: 100%;
+}
+
+.theme-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 8px var(--shadow);
+    transition: var(--transition);
+    cursor: pointer;
+    background-color: var(--white);
+    color: var(--pink);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    min-height: 180px;
+}
+
+.theme-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px var(--shadow);
+}
+
+.theme-card:active {
+    transform: translateY(0);
+}
+
+.theme-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    color: var(--pink);
+}
+
+.theme-card h3 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    color: var(--purple);
+}
+
+.theme-card p {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem;
+    color: var(--light-blue);
+    line-height: 1.4;
+}
+
+/* Page-specific styles: Panduan page */
+body.panduan {
+    background: linear-gradient(135deg, #EA78B0 0%, #df5598 25%, #B5E3E7 50%, #9376a3 75%, #B7CB95 100%);
+}
+
+body.panduan .guide-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    width: 95%;
+}
+
+body.panduan .guide-header { text-align: center; margin-bottom: 8px; }
+body.panduan .guide-header h1 { font-family: 'Fredoka One', cursive; color: #fff; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); font-size: 24px; margin: 0 0 4px; }
+body.panduan .guide-header p { margin: 0; font-size: 14px; color: #fff; text-shadow: 1px 1px 2px rgba(0,0,0,0.2); font-weight: 600; }
+
+/* Make the main card full-color (theme-pink) and ensure interior text/buttons contrast */
+body.panduan .guide-card {
+    background: linear-gradient(135deg, #EA78B0 0%, #E91E63 100%);
+    color: #ffffff;
+    backdrop-filter: none;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.16);
+    padding: 20px;
+    border: none;
+}
+
+/* Guide list items: slightly translucent panels so text remains readable */
+body.panduan .guide-list { list-style: none; counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; }
+body.panduan .guide-item {
+    background: rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 14px 16px 14px 56px;
+    position: relative;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: all 0.28s ease;
+}
+body.panduan .guide-item:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.14); }
+
+body.panduan .guide-item::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute;
+    left: 12px;
+    top: 16px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #E91E63;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 13px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+    border: 1px solid rgba(255,255,255,0.12);
+}
+
+body.panduan .guide-item p { margin: 0; color: rgba(255,255,255,0.95); font-family: 'Nunito', sans-serif; line-height: 1.5; font-size: 15px; font-weight: 600; }
+
+/* Action links/buttons inside the card */
+body.panduan .back-link { margin-top: 10px; display: inline-flex; align-items: center; gap: 10px; color: #E91E63; text-decoration: none; font-size: 14px; font-weight: 700; padding: 10px 18px; background: #ffffff; border-radius: 25px; border: none; box-shadow: 0 6px 14px rgba(0,0,0,0.12); }
+body.panduan .back-link:hover { transform: translateX(-2px); background: #fff7f9; }
+
+/* Floating nav buttons (back/next) adjust for contrast */
+/* Floating nav buttons (back/next) — match pilih-gender style */
+body.panduan .back-floating, body.panduan .next-floating {
+    position: fixed;
+    top: 20px;
+    background: linear-gradient(135deg, #B5E3E7, #9ab3b8);
+    backdrop-filter: blur(10px);
+    padding: 10px 15px;
+    border-radius: 25px;
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(181,227,231,0.2);
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 100;
+}
+body.panduan .back-floating { left: 20px; }
+body.panduan .next-floating { right: 20px; }
+body.panduan .back-floating:hover, body.panduan .next-floating:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(181,227,231,0.3);
+}
+/* Make Next button visually distinct (pink gradient) while keeping same shape/hover */
+body.panduan .next-floating {
+    background: linear-gradient(135deg, #EA78B0, #df5598);
+    box-shadow: 0 4px 12px rgba(234,120,176,0.2);
+}
+body.panduan .next-floating:hover {
+    box-shadow: 0 8px 20px rgba(234,120,176,0.3);
+}
+
+/* Guide actions and primary button adjustments */
+body.panduan .guide-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
+body.panduan .btn.mulai-btn { padding: 12px 20px; font-size: 14px; font-weight: 800; background: #ffffff; color: #E91E63; border-radius: 25px; box-shadow: 0 6px 16px rgba(0,0,0,0.12); }
+body.panduan .btn.mulai-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,0.16); }
+
+/* Responsive adjustments for panduan page */
+@media (max-width: 768px) {
+    body.panduan .guide-container { padding: 12px; }
+    body.panduan .guide-card { padding: 16px; }
+    body.panduan .guide-item { padding: 12px 14px 12px 48px; }
+    body.panduan .guide-item::before { left: 10px; top: 12px; width: 26px; height: 26px; font-size: 12px; }
+    body.panduan .back-floating, body.panduan .next-floating { padding: 8px 12px; font-size: 13px; }
+}
+
+/* Page-specific: Themes (Laki-laki) — 4 columns x 2 rows, square cards, single-screen layout */
+body.themes-page {
+    height: 100vh; /* fix viewport for themes page */
+    overflow: hidden; /* prevent page vertical scroll — grid will fit into viewport */
+}
+
+/* Scoped to the laki-laki container to avoid conflicts with other theme blocks */
+#laki-themes {
+    max-width: 1200px;
+    width: 100%;
+    height: calc(100vh - 20px); /* align with body.themes-page padding-top: 20px for exact viewport fit */
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#laki-themes .header {
+    height: 72px; /* fixed header area inside container */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px;
+}
+
+body.themes-page .header h1 { font-size: 1.4rem; }
+
+/* Use ID selector for higher specificity so other .themes-page rules don't override */
+#laki-themes .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 18px;
+    height: calc(100% - 72px); /* fill remaining container height */
+    width: 100%;
+}
+
+#laki-themes .card {
+    border-radius: var(--quartet-radius);
+    border: var(--quartet-border) solid rgba(0,0,0,0.10);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1 / 1; /* ensure square shape */
+    min-height: 0; /* allow grid row sizing to work predictably */
+}
+
+/* Smaller, tighter button for cards so it fits inside squares */
+body.themes-page .card .btn {
+    padding: 8px 14px;
+    font-size: 0.95rem;
+    border-radius: 10px;
+}
+
+body.themes-page .card h3 {
+    font-size: 1rem;
+    text-align: center;
+    color: #ffffff;
+    margin-bottom: 8px;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.35);
+    position: relative;
+    z-index: 2;
+}
+#laki-themes .card .card-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+    gap: 8px;
+    position: relative;
+    z-index: 2;
+}
+
+#laki-themes .card h3 {
+    background: rgba(255,255,255,0.92);
+    color: #111827 !important;
+    padding: 6px 12px;
+    border-radius: 12px;
+    border: 2px solid rgba(0,0,0,0.08);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    display: inline-block;
+    max-width: 90%;
+    text-align: center;
+    line-height: 1.3;
+}
+
+#laki-themes .card .card-desc {
+    background: rgba(255,255,255,0.92);
+    color: #111827;
+    padding: 2px 6px;
+    border-radius: 12px;
+    border: 2px solid rgba(0,0,0,0.08);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    display: inline-block;
+    max-width: 100%;
+    text-align: center;
+    font-size: 14px;
+}
+
+#laki-themes .card .card-media {
+    width: clamp(34px, 26%, 64px);
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 2px 0 6px;
+    position: relative;
+    z-index: 2;
+}
+#laki-themes .card .card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+}
+
+@media (max-width: 640px) {
+    #laki-themes .card .card-media { width: clamp(30px, 24%, 56px); }
+}
+
+/* faint watermark icon inside card */
+body.themes-page .card .watermark {
+    position: absolute;
+    bottom: 8px;
+    right: 10px;
+    font-size: 36px;
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Hover micro interaction */
+body.themes-page .card:hover { transform: translateY(-6px); box-shadow: 0 12px 28px rgba(0,0,0,0.12); }
+
+/* Responsive fallbacks: if viewport too narrow, change to 2x4 then 1x8 and allow scrolling */
+@media (max-width: 1100px) {
+    body.themes-page .grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(4, 1fr);
+        gap: 14px;
+    }
+}
+
+@media (max-width: 640px) {
+    /* on small screens allow vertical scrolling and single column layout */
+    body.themes-page { overflow: auto; }
+    body.themes-page .container { height: auto; }
+    body.themes-page .grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: none;
+        gap: 12px;
+        padding: 12px 16px;
+    }
+    body.themes-page .card { aspect-ratio: auto; min-height: 120px; }
+}
+
+
+
+/* Page-specific styles: Pilih Jenis Kelamin
+   Moved from inline <style> in pilih-gender.php so only one CSS file controls background/layout.
+*/
+body.pilih-gender {
+    /* page background gradient */
+    background: linear-gradient(135deg, #EA78B0 0%, #df5598 25%, #B5E3E7 50%, #9376a3 75%, #B7CB95 100%);
+}
+
+body.pilih-gender .back-floating {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: linear-gradient(135deg, #B5E3E7, #9ab3b8);
+    backdrop-filter: blur(10px);
+    padding: 10px 15px;
+    border-radius: 25px;
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(181,227,231,0.2);
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 100;
+}
+body.pilih-gender .back-floating:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(181,227,231,0.3);
+}
+
+body.pilih-gender .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* keep content near top to avoid extra vertical scroll */
+    align-items: center;
+    min-height: 100vh;
+    padding-top: 64px;
+}
+
+body.pilih-gender .header { text-align: center; margin-bottom: 36px; }
+body.pilih-gender .header h1 { font-family: 'Fredoka One', cursive; color: #fff; text-shadow: 3px 3px 6px rgba(0,0,0,.25); font-size: 42px; margin: 0 0 12px; font-weight: 900; letter-spacing: -0.5px; }
+body.pilih-gender .header p { color: rgba(255, 255, 255, 0.95); text-shadow: 2px 2px 4px rgba(0,0,0,.2); font-size: 18px; margin: 0; font-weight: 500; }
+
+body.pilih-gender .gender-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 36px; max-width: 1100px; margin: 0 auto; width: 100%; justify-items: center; }
+
+body.pilih-gender .gender-card {
+    background: #FFFFFF;
+    border-radius: 24px;
+    border: 4px solid;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.15);
+    overflow: hidden;
+    position: relative;
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    /* larger padding and minimum size so inner content is not clipped */
+    padding: 48px 40px;
+    min-width: 280px;
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: default; /* prevent pointer cursor on entire card; only button should be clickable */
+}
+
+/* Quartet styling applied to gender cards on pilih-gender */
+body.pilih-gender .gender-card.quartet-card {
+    background: var(--quartet-bg);
+    border-radius: var(--quartet-radius);
+    border: var(--quartet-border) solid rgba(0,0,0,0.10);
+    padding: 0; /* header+body handle spacing */
+    min-height: 380px;
+}
+body.pilih-gender .gender-card.quartet-card .quartet-card-header {
+    height: var(--quartet-header-h);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 2px solid rgba(0,0,0,0.08);
+}
+/* Colored header bands per theme to evoke quartet card look */
+body.pilih-gender .theme-blue .quartet-card-header {
+    background: linear-gradient(135deg, #4AA3FF 0%, #2196F3 100%);
+}
+body.pilih-gender .theme-pink .quartet-card-header {
+    background: linear-gradient(135deg, #EA78B0 0%, #E91E63 100%);
+}
+/* Strong readable title inside header */
+body.pilih-gender .quartet-card-title {
+    color: #ffffff;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.35);
+    font-weight: 800;
+    font-size: 1.4rem;
+}
+/* Body layout: center icon and button neatly */
+body.pilih-gender .gender-card.quartet-card .quartet-card-body {
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+/* Icon sizing inside quartet cards */
+body.pilih-gender .gender-card.quartet-card .gender-icon {
+    height: 140px;
+    margin-bottom: 0;
+}
+
+body.pilih-gender .gender-card:hover { transform: translateY(-12px) scale(1.03); box-shadow: 0 18px 48px rgba(0,0,0,0.2); }
+
+body.pilih-gender .gender-icon { font-size: 84px; margin-bottom: 22px; display: flex; align-items: center; justify-content: center; height: 150px; animation: gender-float 3s ease-in-out infinite; }
+body.pilih-gender .gender-icon img { max-width: 100%; max-height: 100%; width: auto; height: 100%; object-fit: contain; display: block; }
+
+@keyframes gender-float { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-12px); } }
+@keyframes gender-bounce { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-15px); } }
+
+body.pilih-gender .gender-card:hover .gender-icon { animation: gender-bounce 0.6s ease-in-out infinite; }
+
+body.pilih-gender .gender-card-title { font-family: 'Fredoka One', cursive; font-size: 32px; font-weight: 900; margin-bottom: 28px; letter-spacing: -0.5px; }
+
+body.pilih-gender .gender-card .btn { display: inline-block; padding: 14px 32px; color: #fff; border-radius: 14px; text-decoration: none; font-weight: 800; font-size: 16px; transition: all 0.3s ease; border: none; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,0.15); font-family: 'Fredoka One', cursive; }
+body.pilih-gender .gender-card .btn:hover { transform: scale(1.08); box-shadow: 0 10px 24px rgba(0,0,0,0.2); }
+body.pilih-gender .gender-card .btn:active { transform: scale(0.95); }
+
+/* Themes page (laki-laki / perempuan) specific layout and color rules */
+.themes-page .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    height: auto;
+    box-sizing: border-box;
+}
+
+/* Remove large global top padding for this full-height layout */
+body.themes-page {
+    padding-top: 20px;
+}
+
+/* Bright blue gradient background for themes pages */
+body.themes-page {
+    background: linear-gradient(135deg, #E6F8FF 0%, #BFE9FF 30%, #60A5FA 70%, #0ea5ff 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    overflow-y: auto;
+}
+
+/* Pink gradient background for perempuan page */
+body.themes-page-perempuan {
+    background: linear-gradient(135deg, #FFE6F5 0%, #FFB3D9 30%, #FF69B4 70%, #FF1493 100%) !important;
+}
+
+/* Header: improved contrast and styling for themes pages */
+.themes-page .header {
+    text-align: center;
+    margin-bottom: 18px;
+    /* Subtle dark panel so white text always has sufficient contrast over the gradient */
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 14px;
+    background: rgba(0, 0, 0, 0.18);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+    /* Prevent flex container from stretching header to full width; center it and let width follow content */
+    align-self: center;
+    width: auto; /* let it size to text */
+    max-width: calc(100% - 32px); /* avoid touching screen edges on very small screens */
+    box-sizing: border-box;
+}
+
+.themes-page .header h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 34px;
+    margin: 0 0 6px;
+    color: #ffffff;
+    font-weight: 900;
+    letter-spacing: -0.4px;
+    /* stronger shadow + slight stroke for legibility on bright spots */
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.45);
+    -webkit-text-stroke: 0.5px rgba(0,0,0,0.18);
+}
+
+.themes-page .header p {
+    color: rgba(255,255,255,0.92);
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.28);
+}
+
+/* Make header padding smaller on narrow screens so the box fits without horizontal scroll */
+@media (max-width: 420px) {
+    .themes-page .header { padding: 8px 12px; }
+    .themes-page .header h1 { font-size: 22px; }
+}
+
+.themes-page .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 columns untuk ukuran lebih besar */
+    grid-auto-rows: minmax(180px, auto); /* tinggi minimal card 180px */
+    gap: 18px;
+    align-items: stretch;
+    justify-items: stretch;
+    height: auto;
+    padding-bottom: 20px;
+}
+
+.themes-page .bottom-actions {
+    margin-top: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 0;
+}
+
+.themes-page .bottom-actions .cerita-btn {
+    margin-bottom: 50px;
+}
+
+@media (max-width: 600px) {
+    .themes-page .bottom-actions { padding: 10px 0; }
+}
+
+.themes-page .card {
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    color: #ffffff;
+    min-height: 0;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.themes-page .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.18);
+}
+
+.themes-page .card h3 { 
+    margin: 0 0 12px; 
+    font-size: 18px; 
+    color: inherit; 
+    font-weight: 700; 
+    line-height: 1.4; 
+    position: relative; 
+    z-index: 5;
+    word-break: break-word;
+    /* Use the same friendly display font as other titles for visual consistency */
+    font-family: 'Fredoka One', cursive;
+}
+
+.themes-page .card .btn { 
+    align-self: center;
+    margin-top: auto;
+    background: #ffffffad !important;
+    color: #111827 !important;
+    font-weight: 700 !important;
+    border-radius: 8px !important;
+    padding: 9px 18px !important;
+    font-size: 14px !important;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15) !important;
+    position: relative;
+    z-index: 10;
+    transition: all 0.3s ease;
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+}
+/* Card description: match site text font for consistency */
+.themes-page .card .card-desc {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1.3;
+    color: inherit;
+}
+.themes-page .card .btn:hover {
+    background: #f5f5f5 !important;
+    transform: scale(1.05);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.2) !important;
+}
+
+/* Colorful card palette (8 colors to cover typical set) */
+.themes-page .card:nth-child(8n+1) { background: linear-gradient(135deg,#EA78B0,#df5598); }
+.themes-page .card:nth-child(8n+2) { background: linear-gradient(135deg,#4AA3FF,#6EC8FF); }
+.themes-page .card:nth-child(8n+3) { background: linear-gradient(135deg,#9B7DFF,#6D5BFF); }
+.themes-page .card:nth-child(8n+4) { background: linear-gradient(135deg,#4CCD8C,#2FB86E); }
+.themes-page .card:nth-child(8n+5) { background: linear-gradient(135deg,#FFD166,#FFB86B); color: #111827; }
+.themes-page .card:nth-child(8n+6) { background: linear-gradient(135deg,#F472B6,#F43F5E); }
+.themes-page .card:nth-child(8n+7) { background: linear-gradient(135deg,#60A5FA,#3B82F6); }
+.themes-page .card:nth-child(8n+0) { background: linear-gradient(135deg,#A3E635,#66C049); color: #111827; }
+
+/* Theme-specific tweak: make description for Tema 4 a bit smaller so long text doesn't feel clipped */
+.themes-page .card:nth-child(8n+4) .card-desc {
+    font-size: 13px;
+    line-height: 1.18;
+    padding: 6px 10px;
+}
+
+/* Laki-laki grid uses a different card-desc style (white pill). Tweak the same 4th card specifically there. */
+#laki-themes .card:nth-child(8n+4) .card-desc {
+    font-size: 12px;
+    line-height: 1.15;
+    padding: 2px 8px;
+}
+
+/* Ensure readable button on bright cards */
+.themes-page .card:nth-child(8n+5) .btn,
+.themes-page .card:nth-child(8n+0) .btn { color: #fff; background: #111827; }
+
+/* Watermark inside each card (large, faint icon) */
+.themes-page .card .watermark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    font-size: 100px;
+    line-height: 1;
+    opacity: 0.30;
+    pointer-events: none;
+    transform: translate(-50%, -50%) rotate(-12deg);
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.06));
+    user-select: none;
+    z-index: 1;
+}
+
+@media (max-width: 1100px) {
+    .themes-page .card .watermark { font-size: 64px; opacity: 0.08; }
+}
+@media (max-width: 600px) {
+    .themes-page .card .watermark { display: none; }
+}
+
+/* Back button matching pilih-gender style but scoped to themes page */
+.themes-page .back-floating {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: linear-gradient(135deg, #B5E3E7, #9ab3b8);
+    backdrop-filter: blur(10px);
+    padding: 10px 15px;
+    border-radius: 25px;
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(181,227,231,0.2);
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 100;
+}
+.themes-page .back-floating:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(181,227,231,0.3); }
+
+/* Responsive: drop to 2 columns on medium screens, 1 column on small screens */
+@media (max-width: 1100px) {
+    .themes-page .grid { grid-template-columns: repeat(2, 1fr); height: auto; }
+    .themes-page .container { height: auto; }
+}
+@media (max-width: 600px) {
+    .themes-page .grid { grid-template-columns: 1fr; }
+}
+
+/* Theme Blue - Laki-laki */
+/* Theme Blue - Laki-laki: full color background with high-contrast controls */
+body.pilih-gender .theme-blue {
+    border-color: transparent;
+    background: linear-gradient(135deg, #E6F8FF 0%, #BFE9FF 100%);
+    color: #ffffff;
+}
+body.pilih-gender .theme-blue .gender-icon { color: #ffffff; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.15)); }
+body.pilih-gender .theme-blue .gender-card-title { color: #ffffff; }
+body.pilih-gender .theme-blue .btn {
+    background: #ffffff;
+    color: #1565C0; /* dark blue text */
+    font-weight: 900;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+body.pilih-gender .theme-blue .btn:hover {
+    background: #f2f7ff;
+}
+
+/* Theme Pink - Perempuan */
+/* Theme Pink - Perempuan: full color background with high-contrast controls */
+body.pilih-gender .theme-pink {
+    border-color: transparent;
+    background: linear-gradient(135deg, #FFE6F5 0%, #FFB3D9 100%);
+    color: #ffffff;
+}
+
+/* Ensure themed backgrounds override base quartet card background */
+body.pilih-gender .gender-card.quartet-card.theme-blue {
+    background: linear-gradient(135deg, #E6F8FF 0%, #BFE9FF 100%);
+}
+body.pilih-gender .gender-card.quartet-card.theme-pink {
+    background: linear-gradient(135deg, #FFE6F5 0%, #FFB3D9 100%);
+}
+body.pilih-gender .theme-pink .gender-icon { color: #ffffff; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.12)); }
+body.pilih-gender .theme-pink .gender-card-title { color: #ffffff; }
+body.pilih-gender .theme-pink .btn {
+    background: #ffffff;
+    color: #C2185B; /* dark pink/magenta text */
+    font-weight: 900;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+body.pilih-gender .theme-pink .btn:hover {
+    background: #fff0f6;
+}
+
+/* Responsive adjustments for themes pages */
+@media (max-width: 1024px) {
+    .themes-page .grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns on tablet */
+        grid-auto-rows: minmax(160px, auto);
+        gap: 16px;
+    }
+    
+    .themes-page .header h1 {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 768px) {
+    .themes-page .grid {
+        grid-template-columns: 1fr; /* 1 column on mobile */
+        grid-auto-rows: minmax(140px, auto);
+        gap: 14px;
+    }
+    
+    .themes-page .card {
+        padding: 14px;
+        border-radius: 12px;
+    }
+    
+    .themes-page .card h3 {
+        font-size: 16px;
+        margin-bottom: 10px;
+    }
+    
+    .themes-page .card .btn {
+        padding: 8px 14px !important;
+        font-size: 13px !important;
+    }
+    
+    .themes-page .header h1 {
+        font-size: 20px;
+    }
+    
+    .themes-page .header {
+        margin-bottom: 14px;
+    }
+}
+
+/* Responsive adjustments for the pilih-gender page */
+@media (max-width: 1024px) {
+    /* tablet / small desktop: allow two columns at most and reduce min sizes */
+    body.pilih-gender .gender-choices { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; max-width: 900px; padding: 0 12px; }
+    body.pilih-gender .gender-card { padding: 40px 30px; min-height: 340px; }
+    body.pilih-gender .gender-icon { height: 130px; margin-bottom: 16px; }
+}
+
+@media (max-width: 768px) {
+    body.pilih-gender .gender-choices { grid-template-columns: 1fr; gap: 18px; max-width: 100%; padding: 0 8px; }
+    body.pilih-gender .header h1 { font-size: 30px; }
+    body.pilih-gender .header p { font-size: 15px; }
+    /* keep larger padding but reduced for small screens */
+    body.pilih-gender .gender-card { padding: 32px 24px; min-height: 320px; }
+    body.pilih-gender .gender-icon { font-size: 72px; height: 110px; margin-bottom: 12px; }
+
+/* Final override for laki-laki themes to ensure 4x2 square cards are enforced
+   even if other .themes-page rules appear later in the file. This is intentionally
+   specific and placed at the end so it wins in cascade and specificity. */
+#laki-themes .grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+    grid-template-rows: repeat(2, 1fr) !important;
+    gap: 18px !important;
+    height: auto !important;
+}
+
+#laki-themes .card {
+    aspect-ratio: 1 / 1 !important;
+    min-height: 0 !important;
+}
+
+/* Quartet header band for gender laki-laki cards */
+#laki-themes .card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--quartet-header-h);
+    z-index: 1;
+    border-bottom: 2px solid rgba(0,0,0,0.08);
+}
+#laki-themes .card:nth-child(8n+1)::before { background: linear-gradient(135deg,#EA78B0,#df5598); }
+#laki-themes .card:nth-child(8n+2)::before { background: linear-gradient(135deg,#4AA3FF,#6EC8FF); }
+#laki-themes .card:nth-child(8n+3)::before { background: linear-gradient(135deg,#9B7DFF,#6D5BFF); }
+#laki-themes .card:nth-child(8n+4)::before { background: linear-gradient(135deg,#4CCD8C,#2FB86E); }
+#laki-themes .card:nth-child(8n+5)::before { background: linear-gradient(135deg,#FFD166,#FFB86B); }
+#laki-themes .card:nth-child(8n+6)::before { background: linear-gradient(135deg,#F472B6,#F43F5E); }
+#laki-themes .card:nth-child(8n+7)::before { background: linear-gradient(135deg,#60A5FA,#3B82F6); }
+#laki-themes .card:nth-child(8n+0)::before { background: linear-gradient(135deg,#A3E635,#66C049); }
+
+ 
+
+/* Quartet header text and body layout for laki-laki themes cards */
+#laki-themes .card .quartet-card-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--quartet-header-h);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+#laki-themes .card .quartet-card-title {
+    color: #fff;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.35);
+    font-weight: 800;
+    font-size: 1.2rem;
+    font-family: 'Fredoka One', cursive;
+}
+#laki-themes .card .quartet-card-body {
+    position: relative;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 100%;
+    box-sizing: border-box;
+}
+#laki-themes .card .card-desc {
+    color: #ffffff;
+    text-align: center;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    margin: 8px 0;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.35);
+}
+
+/* Quartet style for gender-perempuan cards */
+.themes-page-perempuan .card {
+    background: var(--quartet-bg) !important;
+    border-radius: var(--quartet-radius);
+    border: var(--quartet-border) solid rgba(0,0,0,0.10);
+    position: relative;
+}
+.themes-page-perempuan .card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: var(--quartet-header-h);
+    z-index: 1;
+    border-bottom: 2px solid rgba(0,0,0,0.08);
+}
+.themes-page-perempuan .card:nth-child(8n+1)::before { background: linear-gradient(135deg,#EA78B0,#df5598); }
+.themes-page-perempuan .card:nth-child(8n+2)::before { background: linear-gradient(135deg,#4AA3FF,#6EC8FF); }
+.themes-page-perempuan .card:nth-child(8n+3)::before { background: linear-gradient(135deg,#9B7DFF,#6D5BFF); }
+.themes-page-perempuan .card:nth-child(8n+4)::before { background: linear-gradient(135deg,#4CCD8C,#2FB86E); }
+.themes-page-perempuan .card:nth-child(8n+5)::before { background: linear-gradient(135deg,#FFD166,#FFB86B); }
+.themes-page-perempuan .card:nth-child(8n+6)::before { background: linear-gradient(135deg,#F472B6,#F43F5E); }
+.themes-page-perempuan .card:nth-child(8n+7)::before { background: linear-gradient(135deg,#60A5FA,#3B82F6); }
+.themes-page-perempuan .card:nth-child(8n+0)::before { background: linear-gradient(135deg,#A3E635,#66C049); }
+
+/* Title inside cards uses white with shadow for readability */
+.themes-page .card h3 { color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.35); }
+
+    body.pilih-gender .gender-card-title { font-size: 22px; margin-bottom: 14px; }
+    body.pilih-gender .gender-card .btn { padding: 12px 28px; font-size: 15px; }
+    body.pilih-gender .container { padding: 12px; min-height: 100vh; }
+    body.pilih-gender .header { margin-bottom: 20px; }
+}
+
+@media (max-width: 420px) {
+    /* very small devices: reduce padding while keeping touch targets usable */
+    body.pilih-gender .gender-card { padding: 20px 16px; }
+    body.pilih-gender .gender-icon { font-size: 56px; height: 72px; }
+    body.pilih-gender .gender-card-title { font-size: 20px; }
+    body.pilih-gender .gender-card .btn { padding: 10px 20px; font-size: 14px; }
+}
+
+/* Force single-screen (no vertical scroll) specifically for pilih-gender page */
+body.pilih-gender {
+    height: 100vh; /* fill viewport */
+    overflow: hidden; /* prevent page scrolling */
+    padding-top: 0; /* override global app padding for this page */
+    display: block; /* override global flex centering to avoid double centering */
+}
+
+body.pilih-gender .container {
+    height: 100vh;
+    max-height: 100vh;
+    overflow: hidden; /* ensure inner area doesn't create scroll */
+    padding-top: 28px; /* small top spacing for visual breathing room */
+}
+
+/* Keep the grid content centered within the available area without creating overflow */
+body.pilih-gender .gender-choices {
+    align-items: center;
+    justify-items: center;
+}
+
+/* Tighten some spacing to reduce risk of overflow on short screens */
+body.pilih-gender .header { margin-bottom: 20px; }
+body.pilih-gender .gender-card { padding: 18px 16px; }
+body.pilih-gender .gender-card-title { margin-bottom: 16px; }
