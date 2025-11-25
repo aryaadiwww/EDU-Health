@@ -73,7 +73,7 @@ document.addEventListener('DOMContentLoaded', function () {
             timestamp: Date.now()
         };
 
-        fetch('/EDU-Health/includes/save_answers.php', {
+        fetch('/includes/save_answers.php', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'

@@ -3,7 +3,7 @@
 ?>
 <!-- Audio Element untuk Musik Latar -->
 <audio id="bgMusic" loop preload="auto">
-    <source src="/EDU-Health/guruku.mp3" type="audio/mpeg">
+    <source src="/guruku.mp3" type="audio/mpeg">
     Your browser does not support the audio element.
 </audio>
 
@@ -17,6 +17,6 @@
     </button>
 </div>
 <!-- Pastikan script.js ada di root; menggunakan path absolut agar bekerja dari subfolder manapun -->
-<script src="/EDU-Health/script.js"></script>
+<script src="/script.js"></script>
 <!-- Script untuk menyimpan jawaban (jika ada form quiz pada halaman) -->
-<script src="/EDU-Health/includes/save_answers.js"></script>
+<script src="/includes/save_answers.js"></script>

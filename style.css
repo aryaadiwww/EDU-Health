@@ -16,6 +16,8 @@
     --quartet-radius: 18px;
     --quartet-bg: #FFFDF8;
     --quartet-header-h: 44px;
+    /* Fixed size for tema cards on gender pages */
+    --theme-card-size: 240px;
 }
 
 /* Reset and Base Styles */
@@ -477,6 +479,30 @@ body.panduan .center-card.login-card {
     margin: 20px auto;
     text-align: center;
 }
+body.panduan .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 95%;
+    height: auto;
+}
+body.panduan .center-card.login-card { display: flex; justify-content: center; align-items: center; }
+body.panduan .center-card.login-card .card {
+    background: #ffffff;
+    color: #222222;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 14px 40px rgba(15,23,42,0.12);
+    border: 1px solid rgba(0,0,0,0.06);
+    width: 100%;
+    max-width: 480px;
+    text-align: center;
+    margin: 20px auto;
+}
 body.panduan .login-title { font-family: 'Fredoka One', cursive; font-size: 1.4rem; margin: 0 0 6px; color: #222; }
 body.panduan .login-sub { margin: 0 0 14px; color: #555; font-weight: 600; }
 body.panduan .form-row { margin-bottom: 12px; text-align: left; }
@@ -487,6 +513,7 @@ body.panduan .kirim-wrap { display:flex; justify-content:center; margin-top:8px;
 
 @media (max-width: 520px) {
     body.panduan .center-card.login-card { padding: 18px; margin: 14px; }
+    body.panduan .center-card.login-card .card { padding: 18px; margin: 14px; max-width: 420px; }
 }
 @media (max-width: 480px) {
     .health-drop .icon { font-size: calc(var(--size, 16px) * 0.8); }
@@ -523,6 +550,7 @@ body.panduan .kirim-wrap { display:flex; justify-content:center; margin-top:8px;
     animation: pulse 2s infinite;
     border-radius: 50px;
     margin-bottom: 30px;
+    justify-content: center;
 }
 
 /* Quartet Card Theme */
@@ -706,6 +734,49 @@ body.panduan .kirim-wrap { display:flex; justify-content:center; margin-top:8px;
     .theme-card p {
         font-size: 0.8rem;
     }
+}
+
+/* Ensure .card-grid used in tema pages wraps correctly on smaller viewports.
+   Default: fixed theme-card-size columns (4 on wide screens). On medium
+   screens switch to 2 columns. On small/mobile screens force 1 column and
+   let cards become full-width (stacked). */
+@media (max-width: 1100px) {
+    .card-grid {
+        grid-template-columns: repeat(2, minmax(180px, 1fr)) !important;
+        gap: 16px !important;
+        max-width: 800px;
+        justify-content: center;
+    }
+    .quiz-card { width: 100% !important; height: auto !important; }
+}
+
+@media (max-width: 640px) {
+    .card-grid {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+        padding: 8px 12px !important;
+        max-width: 460px;
+        justify-content: center;
+    }
+    .quiz-card {
+        width: 100% !important;
+        height: auto !important;
+        padding: 18px !important;
+        max-width: none !important;
+        box-sizing: border-box;
+    }
+    .card-img { width: 48% !important; max-width: 140px !important; }
+}
+
+/* Force exactly 4 columns on large (desktop/laptop) viewports */
+@media (min-width: 1101px) {
+    .card-grid {
+        grid-template-columns: repeat(4, minmax(var(--theme-card-size), var(--theme-card-size))) !important;
+        gap: 20px !important;
+        max-width: calc(var(--theme-card-size) * 4 + 60px);
+        justify-content: center;
+    }
+    .quiz-card { width: var(--theme-card-size) !important; height: var(--theme-card-size) !important; }
 }
 
 @media (max-width: 480px) {
@@ -991,13 +1062,15 @@ body.themes-page {
 
 body.themes-page .header h1 { font-size: 1.4rem; }
 
-/* Use ID selector for higher specificity so other .themes-page rules don't override */
+/* Grid untuk halaman gender: kolom otomatis, kartu berukuran tetap, membungkus ke bawah */
 #laki-themes .grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: repeat(2, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(var(--theme-card-size), var(--theme-card-size)));
     gap: 18px;
-    height: calc(100% - 72px); /* fill remaining container height */
+    justify-content: center;
+    justify-items: center;
+    align-items: start;
+    height: calc(100% - 72px);
     width: 100%;
 }
 
@@ -1012,8 +1085,9 @@ body.themes-page .header h1 { font-size: 1.4rem; }
     padding: 12px;
     position: relative;
     overflow: hidden;
-    aspect-ratio: 1 / 1; /* ensure square shape */
-    min-height: 0; /* allow grid row sizing to work predictably */
+    width: var(--theme-card-size);
+    height: var(--theme-card-size);
+    min-height: 0;
 }
 
 /* Smaller, tighter button for cards so it fits inside squares */
@@ -1118,16 +1192,9 @@ body.themes-page .card:hover { transform: translateY(-6px); box-shadow: 0 12px 2
 }
 
 @media (max-width: 640px) {
-    /* on small screens allow vertical scrolling and single column layout */
+    /* Izinkan scroll vertikal; grid akan turun ke 1 kolom, ukuran kartu tetap */
     body.themes-page { overflow: auto; }
     body.themes-page .container { height: auto; }
-    body.themes-page .grid {
-        grid-template-columns: 1fr;
-        grid-template-rows: none;
-        gap: 12px;
-        padding: 12px 16px;
-    }
-    body.themes-page .card { aspect-ratio: auto; min-height: 120px; }
 }
 
 
@@ -1140,8 +1207,24 @@ body.pilih-gender {
     background: linear-gradient(135deg, #EA78B0 0%, #df5598 25%, #B5E3E7 50%, #9376a3 75%, #B7CB95 100%);
 }
 
+/* Additional mobile-friendly tweaks for Laki/Perempuan themes pages
+   Ensure each card stacks vertically and inner content (title, desc, image) remains visible
+   even on very small screens. Overrides square/aspect-ratio and tightens typography. */
+@media (max-width: 480px) {
+    /* Grid turun ke 1 kolom, namun kartu tetap ukuran tetap dan terpusat */
+    #laki-themes .grid {
+        grid-template-columns: repeat(1, minmax(var(--theme-card-size), var(--theme-card-size))) !important;
+        gap: 12px !important;
+        padding: 10px 12px !important;
+        justify-content: center !important;
+        justify-items: center !important;
+    }
+}
+
 body.pilih-gender .back-floating {
-    position: fixed;
+    /* Use absolute so the button sits within the page flow for pilih-gender
+       and will remain visible when the page becomes scrollable on small devices. */
+    position: absolute;
     top: 20px;
     left: 20px;
     background: linear-gradient(135deg, #B5E3E7, #9ab3b8);
@@ -1158,7 +1241,7 @@ body.pilih-gender .back-floating {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    z-index: 100;
+    z-index: 1000; /* ensure above app-bar and other UI */
 }
 body.pilih-gender .back-floating:hover {
     transform: translateY(-2px);
@@ -1173,8 +1256,8 @@ body.pilih-gender .container {
     flex-direction: column;
     justify-content: flex-start; /* keep content near top to avoid extra vertical scroll */
     align-items: center;
-    min-height: 100vh;
-    padding-top: 64px;
+    height: auto;
+    padding-top: 24px;
 }
 
 body.pilih-gender .header { text-align: center; margin-bottom: 36px; }
@@ -1201,6 +1284,7 @@ body.pilih-gender .gender-card {
     justify-content: center;
     text-align: center;
     cursor: default; /* prevent pointer cursor on entire card; only button should be clickable */
+    box-sizing: border-box;
 }
 
 /* Quartet styling applied to gender cards on pilih-gender */
@@ -1334,6 +1418,74 @@ body.themes-page-perempuan {
 @media (max-width: 420px) {
     .themes-page .header { padding: 8px 12px; }
     .themes-page .header h1 { font-size: 22px; }
+}
+
+/* Index page responsive overrides */
+/* Improve mobile layout specifically for `index.html` */
+body.index-page {
+    /* avoid fixed background on small devices for performance */
+    background-attachment: scroll;
+}
+
+.app-logo {
+    height: 72px;
+    max-width: 160px;
+}
+
+.music-controls {
+    bottom: 30px;
+    right: 30px;
+}
+
+.music-btn {
+    width: 60px;
+    height: 60px;
+}
+
+.welcome-title {
+    font-size: 5rem; /* default desktop size kept */
+}
+
+.tagline {
+    font-size: 2.2rem;
+}
+
+/* Tablet and below */
+@media (max-width: 768px) {
+    body { padding-top: 64px; }
+    .app-bar { top: 16px; }
+    .app-logo { height: 64px; max-width: 140px; }
+    .music-controls { bottom: 24px; right: 18px; }
+    .music-btn { width: 52px; height: 52px; font-size: 1.1rem; }
+    .welcome-title { font-size: 2.6rem; }
+    .tagline { font-size: 1.1rem; margin-bottom: 18px; }
+    .mulai-btn { font-size: 1.2rem; padding: 12px 26px; width: 100%; max-width: 520px; box-sizing: border-box; }
+    .center-content { padding: 16px; }
+}
+
+/* Mobile phones */
+@media (max-width: 480px) {
+    body { padding-top: 64px; }
+    .app-bar { top: 12px; }
+    .app-logo { height: 56px; max-width: 120px; }
+    .music-controls { bottom: 16px; right: 12px; }
+    .music-btn { width: 48px; height: 48px; font-size: 1rem; }
+    .welcome-title { font-size: 1.8rem; }
+    .tagline { font-size: 0.95rem; }
+    .mulai-btn { width: 100%; max-width: none; padding: 14px 18px; box-sizing: border-box; }
+    .center-actions { width: 100%; display: flex; justify-content: center; padding: 0 12px; }
+    .center-content { padding: 12px 10px; }
+    /* Hide decorative rain on small screens to improve performance and reduce clutter */
+    .health-rain { display: none; }
+}
+
+/* Very small devices (narrow phones) */
+@media (max-width: 360px) {
+    .welcome-title { font-size: 1.6rem; }
+    .tagline { font-size: 0.9rem; }
+    .app-logo { height: 48px; max-width: 100px; }
+    .music-btn { width: 44px; height: 44px; }
+    .mulai-btn { padding: 10px 16px; font-size: 0.95rem; }
 }
 
 .themes-page .grid {
@@ -1499,6 +1651,14 @@ body.themes-page-perempuan {
 }
 .themes-page .back-floating:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(181,227,231,0.3); }
 
+@media (max-width: 768px) {
+    .themes-page .back-floating { padding: 8px 12px; font-size: 14px; }
+}
+
+@media (max-width: 480px) {
+    .themes-page .back-floating { position: absolute; top: 12px; left: 12px; padding: 8px 10px; font-size: 13px; }
+}
+
 /* Responsive: drop to 2 columns on medium screens, 1 column on small screens */
 @media (max-width: 1100px) {
     .themes-page .grid { grid-template-columns: repeat(2, 1fr); height: auto; }
@@ -1614,19 +1774,27 @@ body.pilih-gender .theme-pink .btn:hover {
     body.pilih-gender .gender-card { padding: 32px 24px; min-height: 320px; }
     body.pilih-gender .gender-icon { font-size: 72px; height: 110px; margin-bottom: 12px; }
 
-/* Final override for laki-laki themes to ensure 4x2 square cards are enforced
-   even if other .themes-page rules appear later in the file. This is intentionally
-   specific and placed at the end so it wins in cascade and specificity. */
+/* Final override: pastikan ukuran kartu tetap dan layout membungkus */
 #laki-themes .grid {
-    grid-template-columns: repeat(4, 1fr) !important;
-    grid-template-rows: repeat(2, 1fr) !important;
+    grid-template-columns: repeat(auto-fit, minmax(var(--theme-card-size), var(--theme-card-size))) !important;
     gap: 18px !important;
     height: auto !important;
+    justify-content: center !important;
+    justify-items: center !important;
 }
 
 #laki-themes .card {
-    aspect-ratio: 1 / 1 !important;
+    width: var(--theme-card-size) !important;
+    height: var(--theme-card-size) !important;
     min-height: 0 !important;
+}
+
+/* Paksa warna teks tetap hitam untuk seluruh konten kartu tema */
+#laki-themes .card,
+#laki-themes .card h3,
+#laki-themes .card .card-desc,
+#laki-themes .card .card-link {
+    color: #111827 !important;
 }
 
 /* Quartet header band for gender laki-laki cards */
@@ -1720,7 +1888,7 @@ body.pilih-gender .theme-pink .btn:hover {
 
     body.pilih-gender .gender-card-title { font-size: 22px; margin-bottom: 14px; }
     body.pilih-gender .gender-card .btn { padding: 12px 28px; font-size: 15px; }
-    body.pilih-gender .container { padding: 12px; min-height: 100vh; }
+    body.pilih-gender .container { padding: 12px; height: auto; }
     body.pilih-gender .header { margin-bottom: 20px; }
 }
 
@@ -1732,19 +1900,34 @@ body.pilih-gender .theme-pink .btn:hover {
     body.pilih-gender .gender-card .btn { padding: 10px 20px; font-size: 14px; }
 }
 
-/* Force single-screen (no vertical scroll) specifically for pilih-gender page */
+/* Make pilih-gender page flexible and scrollable on small screens
+   Previously the page forced a single-screen layout (height:100vh + overflow:hidden)
+   which caused content to be clipped on phones. Use min-height and allow overflow. */
 body.pilih-gender {
-    height: 100vh; /* fill viewport */
-    overflow: hidden; /* prevent page scrolling */
-    padding-top: 0; /* override global app padding for this page */
-    display: block; /* override global flex centering to avoid double centering */
+    min-height: 100vh; /* ensure background fills viewport */
+    height: auto;
+    overflow: auto; /* allow vertical scrolling when content is taller */
+    padding-top: 28px; /* keep small top spacing for breathing room */
+    display: block; /* explicit block layout */
+    box-sizing: border-box;
 }
 
 body.pilih-gender .container {
-    height: 100vh;
-    max-height: 100vh;
-    overflow: hidden; /* ensure inner area doesn't create scroll */
-    padding-top: 28px; /* small top spacing for visual breathing room */
+    min-height: calc(100vh - 56px);
+    max-height: none;
+    overflow: visible; /* let inner grid scroll naturally */
+    padding-top: 12px;
+}
+
+/* Small-screen overrides to reduce card heights and allow comfortable scrolling */
+@media (max-width: 480px) {
+    body.pilih-gender { padding-top: 64px; }
+    body.pilih-gender .container { height: auto; max-height: none; padding-top: 12px; }
+    body.pilih-gender .gender-card { min-height: auto; padding: 18px 14px; }
+    body.pilih-gender .gender-icon { height: 100px; }
+    body.pilih-gender .gender-card .btn { width: 100%; padding: 12px 18px; }
+    /* Place back button near top-left inside scrollable content on small screens */
+    body.pilih-gender .back-floating { position: absolute; top: 12px; left: 12px; padding: 8px 12px; font-size: 14px; }
 }
 
 /* Keep the grid content centered within the available area without creating overflow */
@@ -1757,3 +1940,14 @@ body.pilih-gender .gender-choices {
 body.pilih-gender .header { margin-bottom: 20px; }
 body.pilih-gender .gender-card { padding: 18px 16px; }
 body.pilih-gender .gender-card-title { margin-bottom: 16px; }
+.themes-page .narasi-wrap { padding: 60px 16px; }
+.themes-page .narasi-flex { display: flex; align-items: center; justify-content: center; gap: 28px; max-width: 1100px; margin: 0 auto; }
+.themes-page .narasi-figure { flex: 0 0 320px; display: flex; align-items: center; justify-content: center; }
+.themes-page .narasi-figure img { width: clamp(160px, 26vw, 320px); max-width: 100%; height: auto; filter: drop-shadow(0 10px 24px rgba(0,0,0,0.25)); }
+.themes-page .narasi-cloud { flex: 1; background: #fff; border: 2px solid #e6e8ee; border-radius: 20px; padding: 28px; box-shadow: 0 8px 20px rgba(15,23,42,0.06); min-height: 220px; display: flex; flex-direction: column; gap: 18px; }
+.themes-page .narasi-title { margin: 0; font-size: 1.8rem; }
+.themes-page .narasi-text { min-height: 120px; font-size: 1.1rem; text-align: left; }
+.themes-page .narasi-actions { display: flex; gap: 12px; align-items: center; justify-content: flex-start; }
+@media (max-width: 860px) { .themes-page .narasi-flex { flex-direction: column; text-align: center; } .themes-page .narasi-cloud { width: 100%; } .themes-page .narasi-figure { flex: 0 0 auto; } .themes-page .narasi-actions { justify-content: center; } }
+@media (max-width: 520px) { .themes-page .narasi-wrap { padding: 36px 12px; } .themes-page .narasi-cloud { padding: 20px; border-radius: 16px; } .themes-page .narasi-title { font-size: 1.5rem; } .themes-page .narasi-text { font-size: 1rem; } }
+@media (max-width: 420px) { .themes-page .narasi-title { font-size: 1.35rem; } .themes-page .narasi-actions .btn { padding: 12px 22px; font-size: .95rem; } }

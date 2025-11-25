@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tema 8</title>
-    <link rel="stylesheet" href="/EDU-Health/style.css" />
+    <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <style>
     /* Page background */
@@ -17,10 +17,11 @@
     .quiz-main { width: 100%; max-width: 960px; margin: 0 auto; min-width: 0; text-align: center; }
 
     /* Kartu grid (responsive & precise) */
-    .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; width: 100%; max-width: 960px; margin: 18px auto 48px; box-sizing: border-box; align-items: stretch; justify-items: center; }
+    /* Card grid (responsive & precise) - gunakan ukuran tetap agar membungkus seperti halaman gender */
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--theme-card-size), var(--theme-card-size))); gap: 20px; width: 100%; max-width: 960px; margin: 18px auto 48px; box-sizing: border-box; align-items: stretch; justify-items: center; justify-content: center; }
 
         .card-link { text-decoration: none; color: inherit; }
-        .quiz-card { background: #fff; border: 2px solid #e6e8ee; border-radius: 14px; padding: 56px 18px 22px; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06); transition: transform .18s ease, box-shadow .18s ease; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:160px; cursor:pointer; width:100%; max-width:280px; color: #222; position:relative; overflow:hidden; }
+        .quiz-card { background: #fff; border: 2px solid #e6e8ee; border-radius: 14px; padding: 24px 12px; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06); transition: transform .18s ease, box-shadow .18s ease; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:160px; cursor:pointer; width:var(--theme-card-size); height:var(--theme-card-size); color: #222; position:relative; overflow:hidden; }
         .quiz-card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(15,23,42,0.12); }
 
         /* Quartet header band absolute */
@@ -34,7 +35,7 @@
 
     .card-link { text-decoration: none; color: inherit; display:block; width:100%; }
 
-    .card-img { display:block; width: 72%; max-width: 200px; height: auto; margin: 16px auto 0; opacity: 1; transform: none; filter: none; object-fit: contain; }
+    .card-img { display:block; width: 60%; max-width: 160px; height: auto; margin: 12px auto 0; opacity: 1; transform: none; filter: none; object-fit: contain; }
 
         /* Small helper elements */
         .header h1 { margin:0 0 8px; font-size:1.6rem; color:#fff; text-shadow: 0 1px 6px rgba(0,0,0,0.6); }

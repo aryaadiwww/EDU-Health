@@ -6,7 +6,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tema 7 - Kartu 7D</title>
-    <link rel="stylesheet" href="/EDU-Health/style.css" />
+    <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 </head>
 <body class="quiz-page">
@@ -20,7 +20,7 @@
             <div class="header">
                 <h1>Tema 7 - Kartu 7D</h1>
             </div>
-            <form id="quizForm" data-next="/EDU-Health/gender-laki-laki.php" class="content">
+            <form id="quizForm" data-next="/gender-laki-laki.php" class="content">
                 <div class="quartet-card quiz-kartu theme-pink">
                     <div class="quartet-card-header"><div class="quartet-card-title">Soal 1</div></div>
                     <div class="quartet-card-body">

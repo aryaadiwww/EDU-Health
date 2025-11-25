@@ -55,50 +55,14 @@ $gender = isset($_GET['gender']) ? ($_GET['gender'] === 'perempuan' ? 'perempuan
 <html lang="id">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-masiscale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Identitas Siswa - EDU-Health</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Fredoka+One&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="style.css">
-    <style>
-        /* Small local overrides to ensure the form is centered and inputs are in one card */
-        .center-card {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 40px 16px;
-        }
-        .center-card .card {
-            background: #ffffffcc;
-            backdrop-filter: blur(4px);
-            padding: 22px 24px;
-            border-radius: 12px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
-            max-width: 520px;
-            width: 100%;
-            text-align: center;
-        }
-        .center-card .card h2 { margin: 0 0 8px; }
-        .center-card .card p { margin: 0 0 18px; color: #333; }
-        .form-row { margin-bottom: 12px; text-align: left; }
-        .form-row label { display:block; font-weight:700; margin-bottom:6px; }
-        .form-row input[type="text"], .form-row input[type="email"], .form-row input[type="tel"]{
-            display:block;
-            width: calc(100% - 28px);
-            max-width: 420px;
-            margin: 0 auto;
-            padding: 10px 12px;
-            border: 1px solid #d1d5db;
-            border-radius: 8px;
-            font-size: 15px;
-        }
-        .kirim-wrap{ display:flex; justify-content:center; margin-top:14px; }
-        .btn-primary{ padding:10px 20px; border-radius:8px; font-weight:700; }
-        /* Error box centered */
-        .error{ background:#ffe6e6; color:#8a1f1f; padding:10px 12px; border-radius:8px; margin:8px auto; max-width:420px; }
-    </style>
+    
 </head>
 <body class="panduan">
     <?php include __DIR__ . '/includes/music.php'; ?>
