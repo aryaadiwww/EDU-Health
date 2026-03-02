@@ -7,29 +7,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Pilih Jenis Kelamin - EDU Health</title>
-    <link rel="stylesheet" href="style.css" />
+	    <link rel="stylesheet" href="style.css?v=1.3" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:opsz,wght@6..12,300;6..12,400;6..12,600;6..12,700;6..12,800;6..12,900&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <!-- Styles moved to style.css under body.pilih-gender namespace to avoid duplicate backgrounds -->
 </head>
 <body class="pilih-gender">
-    <!-- Audio Element untuk Musik Latar -->
-    <audio id="bgMusic" loop preload="auto">
-        <source src="guruku.mp3" type="audio/mpeg">
-        Your browser does not support the audio element.
-    </audio>
-
-    <!-- Floating Music Controls -->
-    <div class="music-controls">
-        <button class="music-btn" id="playMusicBtn" title="Play Musik">
-            <i class="fas fa-play"></i>
-        </button>
-        <button class="music-btn" id="pauseMusicBtn" title="Pause Musik" style="display: none;">
-            <i class="fas fa-pause"></i>
-        </button>
-    </div>
-
-    <a class="back-floating" href="panduan.php"><i class="fas fa-arrow-left"></i> Kembali</a>
-    
     <div class="container">
         <div class="header">
             <h1>Pilih Jenis Kelamin</h1>
@@ -64,6 +49,6 @@
             </div>
         </div>
     </div>
-    <script src="script.js"></script>
+    <script src="script.js?v=1.2"></script>
 </body>
 </html>

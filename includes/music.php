@@ -1,22 +1,31 @@
 <?php
-// Include ini menambahkan elemen audio + tombol kontrol musik floating
-?>
-<!-- Audio Element untuk Musik Latar -->
-<audio id="bgMusic" loop preload="auto">
-    <source src="/guruku.mp3" type="audio/mpeg">
-    Your browser does not support the audio element.
-</audio>
+// Include ini menambahkan script global untuk halaman
 
-<!-- Floating Music Controls -->
-<div class="music-controls">
-    <button class="music-btn" id="playMusicBtn" title="Play Musik">
-        <i class="fas fa-play"></i>
-    </button>
-    <button class="music-btn" id="pauseMusicBtn" title="Pause Musik" style="display: none;">
-        <i class="fas fa-pause"></i>
-    </button>
-</div>
-<!-- Pastikan script.js ada di root; menggunakan path absolut agar bekerja dari subfolder manapun -->
-<script src="/script.js"></script>
+// Hitung prefix relatif dari halaman saat ini ke root project (folder yang berisi style.css & script.js).
+// Ini membuat asset path konsisten baik saat project di-root domain maupun di subfolder (mis. /EDU-Health/).
+$assetPrefix = '';
+if (isset($_SERVER['SCRIPT_FILENAME'])) {
+    $projectRoot = realpath(dirname(__DIR__));
+    $scriptDir = realpath(dirname($_SERVER['SCRIPT_FILENAME']));
+
+    if ($projectRoot && $scriptDir) {
+        // Normalisasi separator agar aman di Windows/Mac/Linux.
+        $projectRootNorm = str_replace('\\', '/', $projectRoot);
+        $scriptDirNorm = str_replace('\\', '/', $scriptDir);
+
+        if (strpos($scriptDirNorm, $projectRootNorm) === 0) {
+            $relative = ltrim(substr($scriptDirNorm, strlen($projectRootNorm)), '/');
+            if ($relative !== '') {
+                $depth = substr_count($relative, '/') + 1;
+                $assetPrefix = str_repeat('../', $depth);
+            }
+        }
+    }
+}
+?>
+<!-- Script global (path relatif dihitung otomatis agar aman di subfolder) -->
+<script src="<?= htmlspecialchars($assetPrefix, ENT_QUOTES) ?>script.js?v=1.2"></script>
 <!-- Script untuk menyimpan jawaban (jika ada form quiz pada halaman) -->
-<script src="/includes/save_answers.js"></script>
+<script src="<?= htmlspecialchars($assetPrefix, ENT_QUOTES) ?>includes/save_answers.js"></script>
+<!-- Script to assist autoplaying voice narration when browsers block immediate autoplay. -->
+<script src="<?= htmlspecialchars($assetPrefix, ENT_QUOTES) ?>includes/voice-autoplay.js"></script>

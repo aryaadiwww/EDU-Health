@@ -33,12 +33,59 @@ document.addEventListener('DOMContentLoaded', function () {
     const form = document.getElementById('quizForm');
     if (!form) return;
 
+    // create (but don't attach) a function to show a global loading overlay
+    function createLoadingOverlay() {
+        const overlay = document.createElement('div');
+        overlay.className = 'loading-overlay';
+        overlay.id = 'globalLoadingOverlay';
+
+        const card = document.createElement('div');
+        card.className = 'loading-card';
+
+        const spinner = document.createElement('div');
+        spinner.className = 'loading-spinner';
+
+        const txtWrap = document.createElement('div');
+        const msg = document.createElement('div');
+        msg.className = 'loading-msg';
+        msg.textContent = 'Menyimpan jawaban...';
+        const sub = document.createElement('div');
+        sub.className = 'loading-submsg';
+        sub.textContent = 'Mohon tunggu — pembahasan akan muncul setelah ini.';
+
+        txtWrap.appendChild(msg);
+        txtWrap.appendChild(sub);
+        card.appendChild(spinner);
+        card.appendChild(txtWrap);
+        overlay.appendChild(card);
+
+        return overlay;
+    }
+
+    function showLoadingOverlay() {
+        if (document.getElementById('globalLoadingOverlay')) return;
+        const ov = createLoadingOverlay();
+        document.body.appendChild(ov);
+        // assistive attribute
+        ov.setAttribute('aria-busy', 'true');
+    }
+
     form.addEventListener('submit', function (e) {
         e.preventDefault();
         const submitBtn = form.querySelector('button[type="submit"]');
         if (submitBtn) {
             submitBtn.disabled = true;
             submitBtn.textContent = 'Menyimpan...';
+        }
+
+        // determine whether to show the global overlay: only for tema1 kartu 1A-1D
+        const path = window.location.pathname.split('/').filter(Boolean);
+        let page = path[path.length-1] || '';
+        let tema = '';
+        if (path.length >= 2) tema = path[path.length-2];
+        const showOverlay = (tema === 'tema1' || tema === 'tema1/') && /^1[ABCD]\.php$/i.test(page);
+        if (showOverlay) {
+            try { showLoadingOverlay(); } catch (err) { /* ignore overlay failures */ }
         }
 
         // collect all inputs/textareas/selects inside the form
@@ -55,13 +102,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
 
-        // infer tema and page from URL if not provided
-        const path = window.location.pathname.split('/').filter(Boolean);
-        // expect something like /EDU-Health/laki-laki/tema1/1A.php
-        let page = path[path.length-1] || '';
-        let tema = '';
-        if (path.length >= 2) tema = path[path.length-2];
-
+        // (page and tema were parsed above and reused here)
         const payload = {
             user_id: getCookie('edu_user_id') || '',
             name: getCookie('edu_user_name') || '',

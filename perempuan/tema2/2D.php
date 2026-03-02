@@ -6,26 +6,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tema 2 - Kartu 2D</title>
-    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="../../style.css?v=1.3" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 </head>
 <body class="quiz-page">
     <?php include '../../includes/music.php'; ?>
-    <!-- Audio Element untuk Musik Latar -->
-    <audio id="bgMusic" loop preload="auto">
-        <source src="../../guruku.mp3" type="audio/mpeg">
-        Your browser does not support the audio element.
-    </audio>
-
-    <!-- Floating Music Controls -->
-    <div class="music-controls">
-        <button class="music-btn" id="playMusicBtn" title="Play Musik">
-            <i class="fas fa-play"></i>
-        </button>
-        <button class="music-btn" id="pauseMusicBtn" title="Pause Musik" style="display: none;">
-            <i class="fas fa-pause"></i>
-        </button>
-    </div>
     <a class="back-floating fixed-back" href="tema2.php" title="Kembali ke daftar tema"><i class="fas fa-arrow-left"></i> Kembali</a>
     <div class="container quiz-flex">
         <div class="quiz-img-wrap">
@@ -35,12 +20,13 @@
             <div class="header">
                 <h1>Tema 2 - Kartu 2D</h1>
             </div>
-            <form id="quizForm" data-next="/gender-perempuan.php" class="content">
+            <form id="quizForm" data-next="/perempuan/tema2/pembahasan-2D.php" class="content">
                 <div class="quartet-card quiz-kartu theme-pink">
                     <div class="quartet-card-header"><div class="quartet-card-title">Soal 1</div></div>
                     <div class="quartet-card-body">
                         <label for="q1">Bagaimana perasaanmu saat suaramu jadi lebih nyaring atau tinggi?</label>
                         <textarea id="q1" name="q1" placeholder="Tulis jawaban..." required></textarea>
+                        <div class="validation-msg" id="q1-msg"></div>
                     </div>
                 </div>
                 <div class="quartet-card quiz-card theme-pink">
@@ -48,6 +34,7 @@
                     <div class="quartet-card-body">
                         <label for="q2">Apakah kamu merasa nyaman berbicara dengan suaramu yang baru? Mengapa?</label>
                         <textarea id="q2" name="q2" placeholder="Tulis jawaban..." required></textarea>
+                        <div class="validation-msg" id="q2-msg"></div>
                     </div>
                 </div>
                 <div class="quartet-card quiz-card theme-pink">
@@ -55,6 +42,7 @@
                     <div class="quartet-card-body">
                         <label for="q3">Apa komentar dari teman-temanmu terhadap perubahan suaramu? dan bagaimana kamu menanggapi komentar dari teman-temanmu?</label>
                         <textarea id="q3" name="q3" placeholder="Tulis jawaban..." required></textarea>
+                        <div class="validation-msg" id="q3-msg"></div>
                     </div>
                 </div>
                 <div class="kirim-wrap">
@@ -64,4 +52,50 @@
         </div>
     </div>
     <!-- Submit handling migrated to /includes/save_answers.js which is included via includes/music.php -->
+    <script>
+        function validateTextarea(value) {
+            const trimmed = value.trim();
+            const words = trimmed.split(/\s+/).filter(word => word.length > 0);
+            return trimmed.length >= 2 && words.length >= 1;
+        }
+
+        function updateValidationMessage(textareaId, isValid) {
+            const msgDiv = document.getElementById(textareaId + '-msg');
+            if (!isValid) {
+                msgDiv.textContent = 'Jawaban harus minimal 1 kata dan 2 karakter.';
+                msgDiv.style.color = 'red';
+            } else {
+                msgDiv.textContent = '';
+            }
+        }
+
+        function checkAllValid() {
+            const q1Valid = validateTextarea(document.getElementById('q1').value);
+            const q2Valid = validateTextarea(document.getElementById('q2').value);
+            const q3Valid = validateTextarea(document.getElementById('q3').value);
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = !(q1Valid && q2Valid && q3Valid);
+        }
+
+        document.getElementById('q1').addEventListener('input', function() {
+            const isValid = validateTextarea(this.value);
+            updateValidationMessage('q1', isValid);
+            checkAllValid();
+        });
+
+        document.getElementById('q2').addEventListener('input', function() {
+            const isValid = validateTextarea(this.value);
+            updateValidationMessage('q2', isValid);
+            checkAllValid();
+        });
+
+        document.getElementById('q3').addEventListener('input', function() {
+            const isValid = validateTextarea(this.value);
+            updateValidationMessage('q3', isValid);
+            checkAllValid();
+        });
+
+        // Initial check
+        checkAllValid();
+    </script>
 </body>

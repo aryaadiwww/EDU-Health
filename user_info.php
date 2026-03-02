@@ -59,9 +59,18 @@ $gender = isset($_GET['gender']) ? ($_GET['gender'] === 'perempuan' ? 'perempuan
     <title>Identitas Siswa - EDU-Health</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Fredoka+One&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:opsz,wght@6..12,300;6..12,400;6..12,600;6..12,700;6..12,800;6..12,900&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=1.3">
+    <style>
+        /* Typography overrides for this page: Fredoka for headings/buttons, Nunito for body */
+        body.panduan { font-family: 'Nunito', sans-serif; }
+        body.panduan h1,
+        body.panduan h2,
+        body.panduan h3,
+        body.panduan .login-title,
+        body.panduan .btn { font-family: 'Fredoka', sans-serif; font-weight: 700; }
+    </style>
     
 </head>
 <body class="panduan">

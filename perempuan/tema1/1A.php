@@ -6,7 +6,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tema 1 - Kartu 1A</title>
-    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="../../style.css?v=1.3" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 </head>
 <body class="quiz-page">
@@ -20,12 +20,13 @@
             <div class="header">
                 <h1>Tema 1 - Kartu 1A</h1>
             </div>
-            <form id="quizForm" data-next="tema1.php" class="content">
+            <form id="quizForm" data-next="pembahasan-1A.php" class="content">
                 <div class="quartet-card quiz-kartu theme-pink">
                     <div class="quartet-card-header"><div class="quartet-card-title">Soal 1</div></div>
                     <div class="quartet-card-body">
                         <label for="q1">Bagaimana perasaanmu saat tubuhmu mulai berubah ukuran atau bentuknya?</label>
                         <textarea id="q1" name="q1" placeholder="Tulis jawaban..." required></textarea>
+                        <div class="validation-msg" id="q1-msg"></div>
                     </div>
                 </div>
                 <div class="quartet-card quiz-card theme-pink">
@@ -33,6 +34,7 @@
                     <div class="quartet-card-body">
                         <label for="q2">Bagaimana komentar teman-temanmu terhadap bentuk tubuhmu? Apakah komentar mereka positif atau negatif?</label>
                         <textarea id="q2" name="q2" placeholder="Tulis jawaban..." required></textarea>
+                        <div class="validation-msg" id="q2-msg"></div>
                     </div>
                 </div>
                 <div class="quartet-card quiz-card theme-pink">
@@ -40,6 +42,7 @@
                     <div class="quartet-card-body">
                         <label for="q3">Bagaimana cara kamu merespons ketika seseorang berkata hal yang membuatmu tidak nyaman tentang perubahan tubuhmu?</label>
                         <textarea id="q3" name="q3" placeholder="Tulis jawaban..." required></textarea>
+                        <div class="validation-msg" id="q3-msg"></div>
                     </div>
                 </div>
                 <div class="kirim-wrap">
@@ -49,5 +52,51 @@
         </div>
     </div>
     <!-- Submit handling migrated to /includes/save_answers.js which is included via includes/music.php -->
+    <script>
+        function validateTextarea(value) {
+            const trimmed = value.trim();
+            const words = trimmed.split(/\s+/).filter(word => word.length > 0);
+            return trimmed.length >= 2 && words.length >= 1;
+        }
+
+        function updateValidationMessage(textareaId, isValid) {
+            const msgDiv = document.getElementById(textareaId + '-msg');
+            if (!isValid) {
+                msgDiv.textContent = 'Jawaban harus minimal 1 kata dan 2 karakter.';
+                msgDiv.style.color = 'red';
+            } else {
+                msgDiv.textContent = '';
+            }
+        }
+
+        function checkAllValid() {
+            const q1Valid = validateTextarea(document.getElementById('q1').value);
+            const q2Valid = validateTextarea(document.getElementById('q2').value);
+            const q3Valid = validateTextarea(document.getElementById('q3').value);
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = !(q1Valid && q2Valid && q3Valid);
+        }
+
+        document.getElementById('q1').addEventListener('input', function() {
+            const isValid = validateTextarea(this.value);
+            updateValidationMessage('q1', isValid);
+            checkAllValid();
+        });
+
+        document.getElementById('q2').addEventListener('input', function() {
+            const isValid = validateTextarea(this.value);
+            updateValidationMessage('q2', isValid);
+            checkAllValid();
+        });
+
+        document.getElementById('q3').addEventListener('input', function() {
+            const isValid = validateTextarea(this.value);
+            updateValidationMessage('q3', isValid);
+            checkAllValid();
+        });
+
+        // Initial check
+        checkAllValid();
+    </script>
 </body>
 </html>

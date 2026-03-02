@@ -1,5 +1,11 @@
+/* Fonts (loaded globally so all pages look consistent) */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:opsz,wght@6..12,300..900&family=Fredoka:wght@400..700&display=swap');
+
 /* CSS Variables for Theme Colors */
 :root {
+    --font-body: 'Nunito', sans-serif;
+    --font-display: 'Fredoka', sans-serif;
+
     --pink: #EA78B0;
     --pink2: #df5598;
     --light-blue: #B5E3E7;
@@ -20,6 +26,84 @@
     --theme-card-size: 240px;
 }
 
+/* Responsive narasi fix: force left-image + textbox layout across pembahasan pages.
+   This override uses `!important` to take precedence over inline/scoped styles
+   inside pembahasan PHP files so themes 1-8 render correctly without editing markup. */
+.narasi-wrap,
+.themes-page .narasi-wrap {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 18px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    flex-wrap: nowrap !important;
+}
+.narasi-wrap .narasi-flex { display:flex; gap:18px; align-items:flex-start; }
+.narasi-wrap .narasi-figure {
+    flex: 0 0 120px !important;
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    padding-right: 8px !important;
+    box-sizing: border-box !important;
+}
+.narasi-wrap .narasi-figure img {
+    width: clamp(80px, 14vw, 120px) !important;
+    max-width: none !important;
+    height: auto !important;
+    border-radius: 12px !important;
+    display: block !important;
+}
+.narasi-wrap .narasi-cloud {
+    flex: 1 1 auto !important;
+    min-height: 120px !important;
+    padding: 18px !important;
+    box-sizing: border-box !important;
+    border-radius: 16px !important;
+    background: rgba(255,255,255,0.96) !important;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.06) !important;
+    overflow: visible !important;
+    /* ensure text is always visible and the cloud grows with content */
+    max-height: none !important;
+    height: auto !important;
+}
+@media (max-width: 560px) {
+    .narasi-wrap,
+    .themes-page .narasi-wrap {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        gap: 12px !important;
+    }
+    .narasi-wrap .narasi-figure { flex: 0 0 auto !important; padding-right: 6px !important; }
+    .narasi-wrap .narasi-figure img { width: 80px !important; }
+    .narasi-wrap .narasi-cloud { min-height: 100px !important; padding: 14px !important; }
+}
+
+/* Extra safeguards for pembahasan pages (apply to both genders)
+   - Force text to wrap and prevent any accidental clipping from inline styles
+   - Ensure the container keeps image on the left and text expands to full width
+   - Scoped to `.container.narasi-wrap` used by pembahasan templates */
+.container.narasi-wrap {
+    max-width: 1100px !important;
+    width: calc(100% - 36px) !important; /* keep side padding when needed */
+    margin: 28px auto !important;
+    padding: 18px !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 18px !important;
+}
+.container.narasi-wrap .narasi-text,
+.container.narasi-wrap .narasi-text p {
+    white-space: normal !important;
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
+    hyphens: auto !important;
+    color: #111 !important;
+}
+.container.narasi-wrap .narasi-figure { padding-right: 12px !important; }
+
+
 /* Reset and Base Styles */
 * {
     margin: 0;
@@ -31,7 +115,7 @@ html, body {
     height: auto;
 }
 body {
-    font-family: 'Nunito', sans-serif;
+    font-family: var(--font-body);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -41,6 +125,30 @@ body {
     overflow-x: hidden;
     overflow-y: auto;
     padding-top: 76px; /* spacing for fixed app bar */
+}
+
+/* Global typography: Nunito for body text, Fredoka for headings & UI labels */
+html, body {
+    font-family: var(--font-body) !important;
+}
+
+h1, h2, h3, h4, h5, h6,
+.btn,
+.app-title,
+.quartet-card-title,
+.fixed-back,
+.back-btn,
+.back-floating,
+.next-floating {
+    font-family: var(--font-display) !important;
+}
+
+input, textarea, select {
+    font-family: var(--font-body) !important;
+}
+
+button {
+    font-family: inherit;
 }
 body.index-page {
     background-image: url('images/background.jpg');
@@ -66,6 +174,42 @@ body.index-page::before {
     animation: gradientShift 12s ease infinite;
 }
 
+/* Make quiz cards consistent on quiz pages: ensure Soal 1/2/3 share same box styling
+   and take full width of the content area on desktop and mobile. This is scoped
+   to `body.quiz-page` so it does not affect the theme listing/card grids. */
+body.quiz-page .quartet-card.quiz-kartu,
+body.quiz-page .quartet-card.quiz-card {
+    background: var(--quartet-bg);
+    border-radius: var(--quartet-radius);
+    padding: 18px;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+    width: 100% !important;
+    max-width: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    margin: 0;
+    box-sizing: border-box;
+    /* Fixed height for all screens to ensure Soal 1,2,3 render consistently */
+    height: 260px !important;
+}
+body.quiz-page .quartet-card.quiz-kartu .quartet-card-header,
+body.quiz-page .quartet-card.quiz-card .quartet-card-header {
+    height: var(--quartet-header-h);
+}
+body.quiz-page .quartet-card.quiz-kartu .quartet-card-body,
+body.quiz-page .quartet-card.quiz-card .quartet-card-body {
+    padding: 12px 0 0 0;
+}
+
+/* Strong rule: ensure any quartet-card inside quiz content stretches full-width
+   (this overrides stray .quiz-card width rules coming from other inline styles). */
+body.quiz-page .content > .quartet-card {
+    width: 100% !important;
+    max-width: none !important;
+    align-self: stretch !important;
+    box-sizing: border-box !important;
+}
+
 .fixed-back {
     position: fixed;
     top: 20px;
@@ -76,7 +220,7 @@ body.index-page::before {
     border-radius: 50px;
     padding: 10px 18px;
     font-size: 1rem;
-    font-family: 'Fredoka One', cursive;
+    font-family: 'Fredoka', cursive;
     box-shadow: 0 6px 16px rgba(0,0,0,0.18);
     text-decoration: none;
     display: inline-flex;
@@ -113,7 +257,7 @@ body.index-page::before {
 }
 
 .quiz-main .header h1 {
-    font-family: 'Fredoka One', cursive;
+    font-family: 'Fredoka', cursive;
     font-size: 1.8rem;
     color: #fff;
     text-shadow: 0 2px 8px rgba(0,0,0,0.35);
@@ -159,7 +303,7 @@ body.index-page::before {
 
 .quartet-card-body textarea {
     min-height: 96px;
-    resize: vertical;
+    resize: none;
 }
 
 .quartet-card-body input[type="text"]:focus,
@@ -170,7 +314,7 @@ body.index-page::before {
 
 .kirim-wrap {
     display: flex;
-    justify-content: flex-end;
+    justify-content: flex-start;
     margin-top: 6px;
 }
 
@@ -189,6 +333,19 @@ body.index-page::before {
     .quiz-img-besar { max-width: 220px; }
 }
 
+/* Make the body area fill remaining space so headers/footers don't affect card height */
+body.quiz-page .quartet-card .quartet-card-body {
+    flex: 1 1 auto;
+    overflow: auto;
+}
+
+/* Ensure textareas remain usable inside fixed-height cards */
+body.quiz-page .quartet-card .quartet-card-body textarea {
+    min-height: 80px;
+    max-height: 40vh;
+    resize: none;
+}
+
 @media (max-width: 520px) {
     .fixed-back { top: 14px; left: 14px; padding: 8px 14px; font-size: .95rem; }
 }
@@ -201,7 +358,7 @@ body.index-page::before {
 
 /* Button Styles */
 .btn {
-    font-family: 'Fredoka One', cursive;
+    font-family: 'Fredoka', cursive;
     font-size: 1rem;
     padding: 15px 30px;
     border: none;
@@ -260,7 +417,7 @@ body.index-page::before {
     padding: 0 6px;
 }
 .app-title {
-    font-family: 'Fredoka One', cursive;
+    font-family: 'Fredoka', cursive;
     font-size: 1.4rem;
     color: var(--white);
     text-shadow: 1px 1px 2px var(--shadow);
@@ -383,18 +540,22 @@ body.index-page::before {
     transform: scale(0.95);
 }
 
-.panduan-btn {
-    background-color: var(--light-blue);
-}
-
+.panduan-btn,
 .cerita-btn {
-    background-color: var(--green);
     border-radius: 30px;
-    /* Perbesar teks untuk Cerita Belajarku */
     font-size: 1.25rem;
     padding: 12px 22px;
     font-weight: 700;
     color: var(--white);
+}
+
+.panduan-btn {
+    /* Soft blue to match the style of Cerita button, while keeping the text readable */
+    background-color: #5E9AAE;
+}
+
+.cerita-btn {
+    background-color: var(--green);
 }
 
 /* Center Content */
@@ -418,11 +579,13 @@ body.index-page::before {
     height: 100%;
     pointer-events: none; /* non-interactive */
     overflow: hidden;
-    z-index: 0; /* behind content but above background */
+    /* place the rain above the main centered content but below the app bar
+       so it remains visible on small screens without blocking interactions */
+    z-index: 1000;
 }
 
 /* Ensure UI sits above the rain */
-.app-bar { z-index: 40; }
+.app-bar { z-index: 1001; }
 .center-content { position: relative; z-index: 30; }
 
 .health-drop {
@@ -435,6 +598,13 @@ body.index-page::before {
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+/* Ensure drops themselves never capture pointer events and render subtly
+   above content on smaller screens. Keep low opacity so text remains readable. */
+.health-drop, .health-drop .icon {
+    pointer-events: none;
+    mix-blend-mode: screen;
 }
 
 .health-drop .icon {
@@ -503,7 +673,7 @@ body.panduan .center-card.login-card .card {
     text-align: center;
     margin: 20px auto;
 }
-body.panduan .login-title { font-family: 'Fredoka One', cursive; font-size: 1.4rem; margin: 0 0 6px; color: #222; }
+body.panduan .login-title { font-family: 'Fredoka', cursive; font-size: 1.4rem; margin: 0 0 6px; color: #222; }
 body.panduan .login-sub { margin: 0 0 14px; color: #555; font-weight: 600; }
 body.panduan .form-row { margin-bottom: 12px; text-align: left; }
 body.panduan .form-row label { display:block; font-weight:700; margin-bottom:6px; color:#333; }
@@ -520,7 +690,7 @@ body.panduan .kirim-wrap { display:flex; justify-content:center; margin-top:8px;
 }
 
 .welcome-title {
-    font-family: 'Fredoka One', cursive;
+    font-family: 'Fredoka', cursive;
     font-size: 5rem;
     background: linear-gradient(45deg, var(--pink), var(--purple), var(--light-blue));
     -webkit-background-clip: text;
@@ -541,6 +711,16 @@ body.panduan .kirim-wrap { display:flex; justify-content:center; margin-top:8px;
     background-clip: text;
     margin-bottom: 30px;
     text-shadow: none;
+}
+
+/* Make sure the tagline wraps on small widths and isn't clipped */
+.tagline {
+    line-height: 1.05;
+    white-space: normal;
+    word-break: break-word;
+    max-width: 960px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .mulai-btn {
@@ -570,7 +750,7 @@ body.panduan .kirim-wrap { display:flex; justify-content:center; margin-top:8px;
     border-bottom: 2px dashed rgba(0,0,0,0.06);
 }
 .quartet-card-title {
-    font-family: 'Fredoka One', cursive;
+    font-family: 'Fredoka', cursive;
     font-size: 1.1rem;
     color: #424242;
 }
@@ -612,7 +792,7 @@ body.panduan .kirim-wrap { display:flex; justify-content:center; margin-top:8px;
     transition: var(--transition);
     cursor: pointer;
     border: none;
-    font-family: 'Fredoka One', cursive;
+    font-family: 'Fredoka', cursive;
     font-size: 1.2rem;
     color: var(--white);
     text-decoration: none;
@@ -678,7 +858,8 @@ body.panduan .kirim-wrap { display:flex; justify-content:center; margin-top:8px;
 
     /* Sesuaikan ukuran tombol Settings dan Cerita untuk layar sedang */
     .settings-btn,
-    .cerita-btn {
+    .cerita-btn,
+    .panduan-btn {
         font-size: 1.05rem;
         padding: 10px 18px;
     }
@@ -747,7 +928,7 @@ body.panduan .kirim-wrap { display:flex; justify-content:center; margin-top:8px;
         max-width: 800px;
         justify-content: center;
     }
-    .quiz-card { width: 100% !important; height: auto !important; }
+    .card-grid .quiz-card { width: 100% !important; height: auto !important; }
 }
 
 @media (max-width: 640px) {
@@ -758,7 +939,7 @@ body.panduan .kirim-wrap { display:flex; justify-content:center; margin-top:8px;
         max-width: 460px;
         justify-content: center;
     }
-    .quiz-card {
+    .card-grid .quiz-card {
         width: 100% !important;
         height: auto !important;
         padding: 18px !important;
@@ -776,7 +957,7 @@ body.panduan .kirim-wrap { display:flex; justify-content:center; margin-top:8px;
         max-width: calc(var(--theme-card-size) * 4 + 60px);
         justify-content: center;
     }
-    .quiz-card { width: var(--theme-card-size) !important; height: var(--theme-card-size) !important; }
+    .card-grid .quiz-card { width: var(--theme-card-size) !important; height: var(--theme-card-size) !important; }
 }
 
 @media (max-width: 480px) {
@@ -800,7 +981,8 @@ body.panduan .kirim-wrap { display:flex; justify-content:center; margin-top:8px;
 
     /* Sesuaikan ukuran tombol Settings dan Cerita untuk layar kecil */
     .settings-btn,
-    .cerita-btn {
+    .cerita-btn,
+    .panduan-btn {
         font-size: 0.95rem;
         padding: 8px 14px;
     }
@@ -901,7 +1083,7 @@ body.panduan .kirim-wrap { display:flex; justify-content:center; margin-top:8px;
 }
 
 .theme-card h3 {
-    font-family: 'Fredoka One', cursive;
+    font-family: 'Fredoka', cursive;
     font-size: 1.1rem;
     margin-bottom: 10px;
     color: var(--purple);
@@ -932,7 +1114,7 @@ body.panduan .guide-container {
 }
 
 body.panduan .guide-header { text-align: center; margin-bottom: 8px; }
-body.panduan .guide-header h1 { font-family: 'Fredoka One', cursive; color: #fff; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); font-size: 24px; margin: 0 0 4px; }
+body.panduan .guide-header h1 { font-family: 'Fredoka', cursive; color: #fff; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); font-size: 24px; margin: 0 0 4px; }
 body.panduan .guide-header p { margin: 0; font-size: 14px; color: #fff; text-shadow: 1px 1px 2px rgba(0,0,0,0.2); font-weight: 600; }
 
 /* Make the main card full-color (theme-pink) and ensure interior text/buttons contrast */
@@ -1021,6 +1203,9 @@ body.panduan .next-floating:hover {
     box-shadow: 0 8px 20px rgba(234,120,176,0.3);
 }
 
+/* Next button styling was moved to individual pembahasan files (inline/scoped)
+   to ensure production appearance matches hosted site and avoid global overrides. */
+
 /* Guide actions and primary button adjustments */
 body.panduan .guide-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
 body.panduan .btn.mulai-btn { padding: 12px 20px; font-size: 14px; font-weight: 800; background: #ffffff; color: #E91E63; border-radius: 25px; box-shadow: 0 6px 16px rgba(0,0,0,0.12); }
@@ -1033,6 +1218,105 @@ body.panduan .btn.mulai-btn:hover { transform: translateY(-2px); box-shadow: 0 1
     body.panduan .guide-item { padding: 12px 14px 12px 48px; }
     body.panduan .guide-item::before { left: 10px; top: 12px; width: 26px; height: 26px; font-size: 12px; }
     body.panduan .back-floating, body.panduan .next-floating { padding: 8px 12px; font-size: 13px; }
+}
+
+/* Page-specific styles: Panduan Media (Tentang Media) */
+body.panduan-media { justify-content: flex-start; }
+body.panduan-media .media-header { margin-bottom: 14px; }
+body.panduan-media .media-header h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+
+body.panduan-media .media-card {
+    background: linear-gradient(135deg, rgba(181,227,231,0.20) 0%, rgba(234,120,176,0.20) 100%);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+    backdrop-filter: blur(10px);
+}
+
+body.panduan-media .media-flex {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+body.panduan-media .media-figure {
+    /* Fallback sizes first (for older browsers), then override with clamp if supported */
+    flex: 0 0 320px;
+    width: 320px;
+    max-width: 360px;
+    min-width: 180px;
+    flex-basis: clamp(180px, 28vw, 360px);
+    width: clamp(180px, 28vw, 360px);
+}
+
+body.panduan-media .media-figure img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 16px;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.22);
+    border: 2px solid rgba(181,227,231,0.35);
+    object-fit: cover;
+}
+
+body.panduan-media .media-box {
+    flex: 1 1 420px;
+    border-radius: 16px;
+    padding: 22px 18px 18px;
+    position: relative;
+    overflow: hidden;
+    /* Elegant gradient border */
+    border: 2px solid transparent;
+    background:
+        linear-gradient(rgba(255,255,255,0.97), rgba(255,255,255,0.97)) padding-box,
+        linear-gradient(135deg, rgba(234,120,176,0.80), rgba(181,227,231,0.80), rgba(183,203,149,0.80)) border-box;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+}
+
+body.panduan-media .media-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 10px;
+    background: linear-gradient(90deg, #EA78B0, #B5E3E7, #B7CB95);
+    opacity: 0.95;
+}
+
+body.panduan-media .media-box::after {
+    content: '“';
+    position: absolute;
+    top: -10px;
+    right: 14px;
+    font-size: 96px;
+    line-height: 1;
+    color: rgba(147, 118, 163, 0.16);
+    font-family: 'Fredoka', sans-serif;
+    pointer-events: none;
+}
+
+body.panduan-media .media-box p {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    color: #0f172a;
+    font-weight: 650;
+    line-height: 1.75;
+    text-align: justify;
+}
+
+@media (max-width: 860px) {
+    body.panduan-media .media-flex { flex-wrap: wrap; }
+    body.panduan-media .media-figure { flex: 1 1 280px; }
+    body.panduan-media .media-box { flex: 1 1 320px; }
+}
+
+@media (max-width: 520px) {
+    body.panduan-media .media-card { padding: 14px; }
+    body.panduan-media .media-box { padding: 20px 16px 16px; }
+    body.panduan-media .media-box::after { font-size: 78px; right: 10px; }
 }
 
 /* Page-specific: Themes (Laki-laki) — 4 columns x 2 rows, square cards, single-screen layout */
@@ -1261,7 +1545,7 @@ body.pilih-gender .container {
 }
 
 body.pilih-gender .header { text-align: center; margin-bottom: 36px; }
-body.pilih-gender .header h1 { font-family: 'Fredoka One', cursive; color: #fff; text-shadow: 3px 3px 6px rgba(0,0,0,.25); font-size: 42px; margin: 0 0 12px; font-weight: 900; letter-spacing: -0.5px; }
+body.pilih-gender .header h1 { font-family: 'Fredoka', cursive; color: #fff; text-shadow: 3px 3px 6px rgba(0,0,0,.25); font-size: 42px; margin: 0 0 12px; font-weight: 900; letter-spacing: -0.5px; }
 body.pilih-gender .header p { color: rgba(255, 255, 255, 0.95); text-shadow: 2px 2px 4px rgba(0,0,0,.2); font-size: 18px; margin: 0; font-weight: 500; }
 
 body.pilih-gender .gender-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 36px; max-width: 1100px; margin: 0 auto; width: 100%; justify-items: center; }
@@ -1340,9 +1624,9 @@ body.pilih-gender .gender-icon img { max-width: 100%; max-height: 100%; width: a
 
 body.pilih-gender .gender-card:hover .gender-icon { animation: gender-bounce 0.6s ease-in-out infinite; }
 
-body.pilih-gender .gender-card-title { font-family: 'Fredoka One', cursive; font-size: 32px; font-weight: 900; margin-bottom: 28px; letter-spacing: -0.5px; }
+body.pilih-gender .gender-card-title { font-family: 'Fredoka', cursive; font-size: 32px; font-weight: 900; margin-bottom: 28px; letter-spacing: -0.5px; }
 
-body.pilih-gender .gender-card .btn { display: inline-block; padding: 14px 32px; color: #fff; border-radius: 14px; text-decoration: none; font-weight: 800; font-size: 16px; transition: all 0.3s ease; border: none; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,0.15); font-family: 'Fredoka One', cursive; }
+body.pilih-gender .gender-card .btn { display: inline-block; padding: 14px 32px; color: #fff; border-radius: 14px; text-decoration: none; font-weight: 800; font-size: 16px; transition: all 0.3s ease; border: none; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,0.15); font-family: 'Fredoka', cursive; }
 body.pilih-gender .gender-card .btn:hover { transform: scale(1.08); box-shadow: 0 10px 24px rgba(0,0,0,0.2); }
 body.pilih-gender .gender-card .btn:active { transform: scale(0.95); }
 
@@ -1395,7 +1679,7 @@ body.themes-page-perempuan {
 }
 
 .themes-page .header h1 {
-    font-family: 'Fredoka One', cursive;
+    font-family: 'Fredoka', cursive;
     font-size: 34px;
     margin: 0 0 6px;
     color: #ffffff;
@@ -1427,6 +1711,38 @@ body.index-page {
     background-attachment: scroll;
 }
 
+/* Index page: make app bar span full width so actions sit in top-right corner */
+body.index-page .app-bar-inner {
+    max-width: none;
+}
+
+/* Index page: pin Panduan/Cerita buttons to the top-right corner */
+body.index-page .app-actions {
+    position: fixed;
+    top: 24px;
+    right: 20px;
+    z-index: 1002;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    max-width: calc(100vw - 200px);
+}
+
+/* Index page: style top buttons to match the EDU-Health theme */
+body.index-page .panduan-btn,
+body.index-page .cerita-btn {
+    border: 1px solid rgba(255,255,255,0.18);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.28);
+    backdrop-filter: blur(8px);
+}
+
+body.index-page .panduan-btn {
+    background: linear-gradient(135deg, #5E9AAE 0%, var(--purple) 100%);
+}
+
+body.index-page .cerita-btn {
+    background: linear-gradient(135deg, var(--green) 0%, var(--pink2) 100%);
+}
+
 .app-logo {
     height: 72px;
     max-width: 160px;
@@ -1454,6 +1770,7 @@ body.index-page {
 @media (max-width: 768px) {
     body { padding-top: 64px; }
     .app-bar { top: 16px; }
+    body.index-page .app-actions { top: 16px; right: 12px; max-width: calc(100vw - 180px); }
     .app-logo { height: 64px; max-width: 140px; }
     .music-controls { bottom: 24px; right: 18px; }
     .music-btn { width: 52px; height: 52px; font-size: 1.1rem; }
@@ -1467,16 +1784,17 @@ body.index-page {
 @media (max-width: 480px) {
     body { padding-top: 64px; }
     .app-bar { top: 12px; }
+    body.index-page .app-actions { top: 12px; right: 10px; max-width: calc(100vw - 160px); }
     .app-logo { height: 56px; max-width: 120px; }
     .music-controls { bottom: 16px; right: 12px; }
     .music-btn { width: 48px; height: 48px; font-size: 1rem; }
     .welcome-title { font-size: 1.8rem; }
-    .tagline { font-size: 0.95rem; }
+    .tagline { font-size: 0.95rem; line-height: 1.25; white-space: normal; word-break: break-word; }
     .mulai-btn { width: 100%; max-width: none; padding: 14px 18px; box-sizing: border-box; }
     .center-actions { width: 100%; display: flex; justify-content: center; padding: 0 12px; }
     .center-content { padding: 12px 10px; }
-    /* Hide decorative rain on small screens to improve performance and reduce clutter */
-    .health-rain { display: none; }
+    /* Keep decorative rain visible on mobile but lighter; previously hidden. */
+    .health-rain { display: block; z-index: 1000; }
 }
 
 /* Very small devices (narrow phones) */
@@ -1486,6 +1804,21 @@ body.index-page {
     .app-logo { height: 48px; max-width: 100px; }
     .music-btn { width: 44px; height: 44px; }
     .mulai-btn { padding: 10px 16px; font-size: 0.95rem; }
+}
+
+/* Prevent floating music controls from overlapping the quiz submit button
+   on small screens: add bottom spacing to the submit wrapper so the
+   button remains tappable and visible above the fixed controls. */
+@media (max-width: 640px) {
+    .kirim-wrap {
+        margin-bottom: 96px;
+    }
+}
+
+@media (max-width: 480px) {
+    .kirim-wrap {
+        margin-bottom: 120px;
+    }
 }
 
 .themes-page .grid {
@@ -1544,7 +1877,7 @@ body.index-page {
     z-index: 5;
     word-break: break-word;
     /* Use the same friendly display font as other titles for visual consistency */
-    font-family: 'Fredoka One', cursive;
+    font-family: 'Fredoka', cursive;
 }
 
 .themes-page .card .btn { 
@@ -1789,6 +2122,56 @@ body.pilih-gender .theme-pink .btn:hover {
     min-height: 0 !important;
 }
 
+/* Global loading overlay shown when user submits answers (keeps user informed
+   that data is being saved and pembahasan will appear). Scoped lightly so it
+   won't interfere with other site UI. */
+.loading-overlay {
+    position: fixed;
+    inset: 0; /* top:0; right:0; bottom:0; left:0; */
+    background: rgba(0,0,0,0.56);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999; /* extremely high to sit above all UI */
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+}
+.loading-card {
+    background: rgba(255,255,255,0.98);
+    color: #111;
+    padding: 18px 22px;
+    border-radius: 12px;
+    box-shadow: 0 12px 36px rgba(0,0,0,0.36);
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    max-width: 92%;
+}
+.loading-spinner {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 4px solid rgba(0,0,0,0.08);
+    border-top-color: #ff6b99; /* visible accent */
+    animation: spin 1s linear infinite;
+    flex: 0 0 42px;
+}
+.loading-msg {
+    font-weight: 800;
+    font-family: 'Fredoka', cursive;
+    color: #111827;
+    font-size: 1rem;
+}
+.loading-submsg {
+    font-size: 0.92rem;
+    color: #374151;
+    margin-top: 4px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
 /* Paksa warna teks tetap hitam untuk seluruh konten kartu tema */
 #laki-themes .card,
 #laki-themes .card h3,
@@ -1836,7 +2219,7 @@ body.pilih-gender .theme-pink .btn:hover {
     text-shadow: 0 1px 4px rgba(0,0,0,0.35);
     font-weight: 800;
     font-size: 1.2rem;
-    font-family: 'Fredoka One', cursive;
+    font-family: 'Fredoka', cursive;
 }
 #laki-themes .card .quartet-card-body {
     position: relative;
@@ -1941,13 +2324,55 @@ body.pilih-gender .header { margin-bottom: 20px; }
 body.pilih-gender .gender-card { padding: 18px 16px; }
 body.pilih-gender .gender-card-title { margin-bottom: 16px; }
 .themes-page .narasi-wrap { padding: 60px 16px; }
-.themes-page .narasi-flex { display: flex; align-items: center; justify-content: center; gap: 28px; max-width: 1100px; margin: 0 auto; }
-.themes-page .narasi-figure { flex: 0 0 320px; display: flex; align-items: center; justify-content: center; }
-.themes-page .narasi-figure img { width: clamp(160px, 26vw, 320px); max-width: 100%; height: auto; filter: drop-shadow(0 10px 24px rgba(0,0,0,0.25)); }
-.themes-page .narasi-cloud { flex: 1; background: #fff; border: 2px solid #e6e8ee; border-radius: 20px; padding: 28px; box-shadow: 0 8px 20px rgba(15,23,42,0.06); min-height: 220px; display: flex; flex-direction: column; gap: 18px; }
-.themes-page .narasi-title { margin: 0; font-size: 1.8rem; }
-.themes-page .narasi-text { min-height: 120px; font-size: 1.1rem; text-align: left; }
+.themes-page .narasi-flex { display: flex; align-items: flex-start; justify-content: flex-start; gap: 18px; max-width: 1100px; margin: 0 auto; }
+.themes-page .narasi-figure { flex: 0 0 120px; display: flex; align-items: flex-start; justify-content: center; }
+.themes-page .narasi-figure img { width: clamp(80px, 14vw, 120px); max-width: 100%; height: auto; filter: drop-shadow(0 6px 14px rgba(0,0,0,0.18)); border-radius: 10px; }
+.themes-page .narasi-cloud { flex: 1; background: #fff; border: 2px solid #e6e8ee; border-radius: 16px; padding: 20px; box-shadow: 0 8px 20px rgba(15,23,42,0.06); min-height: 180px; display: flex; flex-direction: column; gap: 14px; }
+.themes-page .narasi-title { margin: 0; font-size: 1.6rem; font-family: 'Fredoka', cursive; }
+.themes-page .narasi-text { min-height: 100px; font-size: 1rem; text-align: justify; font-family: 'Nunito', sans-serif; }
 .themes-page .narasi-actions { display: flex; gap: 12px; align-items: center; justify-content: flex-start; }
-@media (max-width: 860px) { .themes-page .narasi-flex { flex-direction: column; text-align: center; } .themes-page .narasi-cloud { width: 100%; } .themes-page .narasi-figure { flex: 0 0 auto; } .themes-page .narasi-actions { justify-content: center; } }
+@media (max-width: 860px) { .themes-page .narasi-flex { /* keep side-by-side to save vertical space; allow horizontal scroll */ flex-wrap: nowrap; overflow-x: auto; gap: 12px; } .themes-page .narasi-cloud { width: auto; min-width: 60%; } .themes-page .narasi-figure { flex: 0 0 96px; } .themes-page .narasi-actions { justify-content: flex-start; } }
 @media (max-width: 520px) { .themes-page .narasi-wrap { padding: 36px 12px; } .themes-page .narasi-cloud { padding: 20px; border-radius: 16px; } .themes-page .narasi-title { font-size: 1.5rem; } .themes-page .narasi-text { font-size: 1rem; } }
 @media (max-width: 420px) { .themes-page .narasi-title { font-size: 1.35rem; } .themes-page .narasi-actions .btn { padding: 12px 22px; font-size: .95rem; } }
+
+/* Global fallback for floating Next button in pembahasan pages
+   Many pembahasan files include a scoped inline `.next-floating` rule.
+   Provide a safe global default so pages without it still render correctly. */
+.next-floating {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1100;
+    background: linear-gradient(135deg,#4AA3FF,#6EC8FF);
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 50px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+    font-weight: 700;
+    font-family: 'Fredoka', cursive;
+}
+.next-floating:hover { transform: translateY(-2px); }
+@media (max-width:520px){ .next-floating{top:14px;right:12px;padding:8px 12px;font-size:0.95rem} }
+
+/* Typography system: apply Fredoka for large/headline text and Nunito for body text on Panduan page */
+body.panduan { font-family: 'Nunito', sans-serif; }
+/* Headings and prominent UI on panduan use Fredoka */
+body.panduan h1,
+body.panduan h2,
+body.panduan h3,
+body.panduan .quartet-card-title,
+body.panduan .next-floating { 
+    font-family: 'Fredoka', sans-serif; 
+    font-weight: 700;
+}
+/* Regular text stays Nunito for readability */
+body.panduan p,
+body.panduan li,
+body.panduan label,
+body.panduan .guide-item p {
+    font-family: 'Nunito', sans-serif;
+}

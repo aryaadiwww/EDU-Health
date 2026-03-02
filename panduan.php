@@ -5,37 +5,21 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Panduan - EDU-Health</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=1.3" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Fredoka+One&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:opsz,wght@6..12,300;6..12,400;6..12,600;6..12,700;6..12,800;6..12,900&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <!-- Styles moved to style.css under body.panduan namespace to avoid duplication/tumpang tindih -->
 </head>
 <body class="panduan">
-    <!-- Audio Element untuk Musik Latar -->
-    <audio id="bgMusic" loop preload="auto">
-        <source src="guruku.mp3" type="audio/mpeg">
-        Your browser does not support the audio element.
-    </audio>
 
-    <!-- Floating Music Controls -->
-    <div class="music-controls">
-        <button class="music-btn" id="playMusicBtn" title="Play Musik">
-            <i class="fas fa-play"></i>
-        </button>
-        <button class="music-btn" id="pauseMusicBtn" title="Pause Musik" style="display: none;">
-            <i class="fas fa-pause"></i>
-        </button>
-    </div>
-
-    <a class="back-floating" href="index.html" aria-label="Kembali ke halaman utama"><i class="fas fa-arrow-left"></i> Kembali</a>
     <a class="next-floating" href="pilih-gender.php">Next <i class="fas fa-arrow-right"></i></a>
 
     <main class="guide-container">
         <section class="guide-card quartet-card theme-pink">
             <div class="quartet-card-header">
-                <span class="quartet-card-title">Panduan :</span>
+                <span class="quartet-card-title">Petunjuk Penggunaan :</span>
             </div>
             <div class="quartet-card-body">
             <ol class="guide-list">
@@ -48,6 +32,6 @@
             </div>
         </section>
     </main>
-    <script src="script.js"></script>
+    <script src="script.js?v=1.2"></script>
 </body>
 </html>

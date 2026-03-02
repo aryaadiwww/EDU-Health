@@ -1,6 +1,58 @@
 // script.js - JavaScript untuk EDU-Health
 
 document.addEventListener('DOMContentLoaded', function() {
+    // Terminologi UI: ganti "Tema" menjadi "Subtema" (tanpa mengubah path file seperti audio/image)
+    (function replaceTemaWithSubtema() {
+        const from = /\bTema\b/g;
+        const to = 'Subtema';
+
+        // Update judul tab/browser
+        if (typeof document.title === 'string' && document.title.includes('Tema')) {
+            document.title = document.title.replace(from, to);
+        }
+
+        // Update atribut yang biasanya tampil ke user (tooltip, aksesibilitas, dsb)
+        const safeAttrs = ['title', 'alt', 'aria-label', 'placeholder'];
+        const allEls = document.querySelectorAll('*');
+        for (let i = 0; i < allEls.length; i++) {
+            const el = allEls[i];
+            for (let j = 0; j < safeAttrs.length; j++) {
+                const attr = safeAttrs[j];
+                const val = el.getAttribute(attr);
+                if (!val || !val.includes('Tema')) continue;
+                const next = val.replace(from, to);
+                if (next !== val) el.setAttribute(attr, next);
+            }
+        }
+
+        // Update teks yang muncul di halaman (tanpa menyentuh atribut seperti src/href)
+        const nf = window.NodeFilter;
+        const SHOW_TEXT = nf ? nf.SHOW_TEXT : 4;
+        const FILTER_ACCEPT = nf ? nf.FILTER_ACCEPT : 1;
+        const FILTER_REJECT = nf ? nf.FILTER_REJECT : 2;
+
+        if (!document.body || !document.createTreeWalker) return;
+
+        const walker = document.createTreeWalker(
+            document.body,
+            SHOW_TEXT,
+            {
+                acceptNode(node) {
+                    if (!node || !node.nodeValue || !node.nodeValue.includes('Tema')) return FILTER_REJECT;
+                    const parent = node.parentNode;
+                    const tag = parent && parent.tagName ? parent.tagName : '';
+                    if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') return FILTER_REJECT;
+                    return FILTER_ACCEPT;
+                }
+            }
+        );
+
+        let current;
+        while ((current = walker.nextNode())) {
+            current.nodeValue = current.nodeValue.replace(from, to);
+        }
+    })();
+
     // ========== MUSIK LATAR ==========
     const bgMusic = document.getElementById('bgMusic');
     const playMusicBtn = document.getElementById('playMusicBtn');
@@ -179,8 +231,12 @@ document.addEventListener('DOMContentLoaded', function() {
             container.innerHTML = '';
             currentDrops = [];
 
-            // number of drops based on viewport width (keeps performance reasonable)
-            const count = Math.max(18, Math.min(80, Math.floor(window.innerWidth / 24)));
+            // number of drops based on viewport width (keeps performance reasonable).
+            // On narrow screens use a smaller divisor so drops remain visible and
+            // not too tiny; also reduce minimum count to save CPU on very small devices.
+            const vw = window.innerWidth || document.documentElement.clientWidth;
+            const isNarrow = vw <= 420;
+            const count = Math.max(isNarrow ? 10 : 18, Math.min(80, Math.floor(vw / (isNarrow ? 14 : 24))));
 
             for (let i = 0; i < count; i++) {
                 const drop = document.createElement('div');
@@ -192,12 +248,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
                 // randomize parameters (smaller sizes & subtler opacity)
                 const left = Math.random() * 100; // percent
-                const size = 10 + Math.random() * 18; // px (10-28)
+                // increase minimum size on narrow screens so icons remain visible
+                const size = (isNarrow ? 12 : 10) + Math.random() * (isNarrow ? 20 : 18); // px
                 const fallDuration = 6 + Math.random() * 10; // seconds
                 const swayDuration = 2 + Math.random() * 3; // seconds
                 const delay = -Math.random() * fallDuration; // negative so drops start at different positions
-                // make drops more transparent overall (range 0.2 - 0.65)
-                const opacity = 0.2 + Math.random() * 0.45;
+                // make drops more visible on narrow screens (slightly higher opacity)
+                const opacity = (isNarrow ? 0.35 : 0.2) + Math.random() * (isNarrow ? 0.45 : 0.45);
 
                 drop.style.left = left + '%';
                 drop.style.top = (-10 - Math.random() * 20) + 'vh';
@@ -212,8 +269,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 icon.style.color = colors[Math.floor(Math.random() * colors.length)];
                 icon.style.fontSize = size + 'px';
                 icon.style.animationDuration = swayDuration + 's';
-                // slightly reduce icon opacity too (so color alpha + opacity combine)
-                icon.style.opacity = 0.95;
+                // make icons fully slightly more opaque on mobile so they're visible
+                icon.style.opacity = isNarrow ? 1 : 0.95;
 
                 drop.appendChild(icon);
                 container.appendChild(drop);
